@@ -1,141 +1,131 @@
+<div align="center">
+
 # Credit Default Risk AI
 
-Credit Default Risk AI is a Streamlit-based machine learning dashboard for predicting next-month credit card default risk. The project compares a standard deep neural network with a hybrid PCA-DNN pipeline and provides an interactive interface for model evaluation, single-customer prediction, and prediction history tracking.
+**End-to-end credit card default risk modeling and interactive Streamlit dashboard comparing Deep Neural Networks (MLP) and Hybrid PCA-DNN pipelines.**
 
-## Project Overview
+![Python 3.10-3.12](https://img.shields.io/badge/Python-3.10--3.12-3776AB?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-PCA%20%26%20SMOTE-F7931E?logo=scikitlearn&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Prediction%20History-003B57?logo=sqlite&logoColor=white)
 
-The system predicts whether a credit card client is likely to default in the following month.
+</div>
 
-- `0` = Non-default
-- `1` = Default
+---
 
-The dataset includes credit limits, demographic attributes, payment history, bill amounts, payment amounts, and default status.
+## Overview
 
-## Methodology
+Credit Default Risk AI predicts whether a credit card client will default in the following month (`0` = Non-default, `1` = Default) using the **UCI Credit Card Default** dataset (29,965 cleaned records, 23 features).
 
-This project compares two modeling pipelines:
+Because credit default datasets are heavily imbalanced (77.87% non-default vs. 22.13% default), the project benchmarks a standard **Deep Neural Network (MLP)** against a **Hybrid PCA-DNN** pipeline across three chronological/stratified split ratios (`80/20`, `75/25`, `70/30`) with leakage-safe **SMOTE** resampling, then exposes the winning model through a 7-page Streamlit dashboard backed by SQLite prediction logging.
 
-1. **DNN / MLP**  
-   A deep neural network trained on all preprocessed input features.
+## Experiment Summary & Best Model
 
-2. **Hybrid PCA-DNN**  
-   Principal Component Analysis is used for feature extraction before the transformed features are passed into a DNN.
+| Metric | Value (Best Model: Hybrid PCA-DNN, 70/30 Split) |
+|---|---|
+| **Dataset Size** | 29,965 rows, 23 features, 0 missing values |
+| **Class Balance** | 23,335 Non-default (77.87%) vs. 6,630 Default (22.13%) |
+| **Accuracy** | `0.7874` |
+| **Precision** | `0.5186` |
+| **Recall (Default)** | `0.5455` |
+| **F1-Score** | `0.5317` |
+| **ROC-AUC** | `0.7703` |
 
-Experiments are evaluated across three train-test split scenarios:
+### Model Selection Priority
 
-- 80% train, 20% test
-- 75% train, 25% test
-- 70% train, 30% test
+Because accuracy alone is misleading under class imbalance, `src/train.py` selects the winning artifact strictly in this order:
+1. Highest **F1-score**
+2. Highest **default-class recall**
+3. Highest **precision**
+4. Highest **accuracy**
+5. Lowest **validation loss**
 
-SMOTE is applied only to the training data after splitting and scaling to avoid data leakage.
+## System Architecture
 
-## Repository Structure
-
-```text
-CreditDefaultRiskAI/
-├── app.py
-├── requirements.txt
-├── README.md
-├── data/
-│   ├── raw/default of credit card clients.csv
-│   └── processed/
-├── notebooks/
-├── src/
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── model_dnn.py
-│   ├── model_pca_dnn.py
-│   ├── train.py
-│   ├── evaluate.py
-│   ├── predict.py
-│   ├── database.py
-│   └── utils.py
-├── models/
-├── outputs/
-├── database/
-└── poster/
+```mermaid
+flowchart LR
+    RAW[UCI Credit Default CSV<br/>29,965 rows x 23 features] --> LOAD[data_loader.py<br/>Header cleanup & numeric cast]
+    LOAD --> SPLIT[Train / Test Split<br/>80/20 · 75/25 · 70/30]
+    SPLIT --> SCALE[StandardScaler<br/>fit on train only]
+    SCALE --> SMOTE[SMOTE Resampling<br/>train split only]
+    SMOTE --> M1[Pipeline A: DNN / MLP]
+    SMOTE --> PCA[PCA Feature Extraction] --> M2[Pipeline B: Hybrid PCA-DNN]
+    M1 & M2 --> EVAL[evaluate.py<br/>F1-first model selection]
+    EVAL --> ART[Saved Artifacts<br/>best_model.keras · scaler.pkl · pca.pkl]
+    ART --> APP[Streamlit Dashboard<br/>7 pages + 23-feature form]
+    APP <--> DB[(SQLite<br/>Prediction History)]
 ```
 
-## Installation
+## Key Features
 
-Use Python 3.10 to 3.12 for TensorFlow compatibility.
+- **Leakage-safe preprocessing:** `StandardScaler`, `PCA`, and `SMOTE` are fitted strictly on training partitions after splitting.
+- **UCI header normalization:** `src/data_loader.py` automatically detects the embedded Excel header row (`ID, LIMIT_BAL, ..., default payment next month`), drops `ID`, renames the target to `default_status`, and casts all 23 features to numeric types.
+- **7-page Streamlit dashboard (`app.py`):**
+  - *Home* & *Dataset*: schema summary and class imbalance breakdown.
+  - *Preprocessing* & *Feature Extraction*: scaling, SMOTE balance, and PCA explained variance.
+  - *Model Evaluation*: cross-split comparison tables and charts.
+  - *Risk Prediction*: 23-feature single-customer scoring form with default probability and decision recommendation.
+  - *Prediction History*: persistent SQLite log of past dashboard inferences.
+
+## Installation & Usage
+
+**Prerequisite:** Python `3.10` to `3.12` (for TensorFlow compatibility).
 
 ```bash
+cd CreditDefaultRiskAI
 pip install -r requirements.txt
 ```
 
-## Train the Model
+### 1. Train & Evaluate Models
 
 ```bash
 python src/train.py
 ```
 
-Training generates the following artifacts:
+Training generates artifacts (excluded from Git via `.gitignore` to keep the repository lightweight):
+- `models/best_model.keras`, `models/scaler.pkl`, `models/pca.pkl` (when PCA wins), `models/model_metadata.json`, `models/feature_columns.json`
+- `outputs/tables/evaluation_results.csv`, `outputs/figures/*`, `outputs/reports/experiment_summary.md`
 
-- `models/best_model.keras`
-- `models/scaler.pkl`
-- `models/pca.pkl` when the best model uses PCA
-- `models/model_metadata.json`
-- `models/feature_columns.json`
-- `outputs/tables/evaluation_results.csv`
-- evaluation charts in `outputs/figures/`
-- experiment summary in `outputs/reports/experiment_summary.md`
-
-Generated model files, processed data, runtime databases, and charts are intentionally ignored by Git to keep the repository clean.
-
-## Run the Dashboard
+### 2. Launch the Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-Dashboard pages:
+## Directory Structure
 
-- Home
-- Dataset
-- Preprocessing
-- Feature Extraction
-- Model Evaluation
-- Risk Prediction
-- Prediction History
-
-## Key Features
-
-- Dataset summary and class distribution analysis.
-- Preprocessing explanation with leakage-safe SMOTE usage.
-- PCA explanation for the Hybrid PCA-DNN pipeline.
-- Evaluation tables and charts across split scenarios.
-- Full 23-feature prediction form based on the original dataset schema.
-- Risk card with default probability and decision recommendation.
-- SQLite-backed prediction history for dashboard sessions.
-
-## Best Model Selection
-
-The best model is selected automatically using the following priority order:
-
-1. Highest F1-score
-2. Highest default-class recall
-3. Highest precision
-4. Highest accuracy
-5. Lower validation loss
-
-This priority is used because credit default prediction is commonly affected by class imbalance, so accuracy alone is not a reliable decision metric.
-
-## Dataset Notes
-
-The CSV file is derived from the UCI Credit Card Default dataset. The converted CSV keeps the original Excel header row inside the data, so `src/data_loader.py` automatically:
-
-- uses the `ID, LIMIT_BAL, ..., default payment next month` row as the logical column header,
-- removes the `ID` column,
-- renames the target column to `default_status`,
-- converts all feature columns into numeric values.
+```text
+CreditDefaultRiskAI/
+├── app.py                             # 7-page Streamlit dashboard
+├── requirements.txt                   # Python dependencies
+├── data/
+│   ├── raw/                           # UCI Credit Card Default CSV
+│   └── processed/                     # Generated preprocessed splits (gitignored)
+├── notebooks/
+│   └── exploration_and_training.ipynb # Exploratory analysis notebook
+├── src/
+│   ├── config.py                      # Paths and experiment configuration
+│   ├── data_loader.py                 # CSV cleaning & header normalization
+│   ├── preprocessing.py               # Scaling, SMOTE, and train/test splitting
+│   ├── model_dnn.py                   # Standard MLP architecture
+│   ├── model_pca_dnn.py               # Hybrid PCA-DNN architecture
+│   ├── train.py                       # End-to-end training & model selection
+│   ├── evaluate.py                    # Metrics and evaluation tables
+│   ├── export_all_charts.py           # Chart export utilities
+│   ├── predict.py                     # Single-customer inference pipeline
+│   ├── database.py                    # SQLite prediction history layer
+│   └── utils.py                       # Shared helpers
+├── models/                            # Saved Keras/pickle artifacts (gitignored)
+├── outputs/                           # Tables, figures, and experiment_summary.md
+├── database/                          # Runtime SQLite database (gitignored)
+└── poster/                            # Academic poster materials
+```
 
 ## Tech Stack
 
-- Python
-- Streamlit
-- TensorFlow / Keras
-- scikit-learn
-- imbalanced-learn
-- Plotly
-- SQLite
+| Layer | Tools |
+|---|---|
+| **Deep Learning & ML** | TensorFlow / Keras, scikit-learn, imbalanced-learn (SMOTE) |
+| **Dashboard & Charts** | Streamlit, Plotly, Matplotlib, Seaborn |
+| **Data & Storage** | pandas, NumPy, SQLite |

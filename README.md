@@ -83,11 +83,12 @@ A model pipeline that predicts the price direction of BBCA (Bank Central Asia) s
 
 ### 5. [`Rossmann Sales Forecasting`](./Rossmann%20Sales%20Forecasting)
 
-An empirical benchmarking and feature ablation study reproducing Albassam et al. (2026) on the **Rossmann Store Sales** dataset.
+An empirical benchmarking, feature ablation, and chronological split study reproducing Albassam et al. (2026) on the **Rossmann Store Sales** dataset.
 
 - Compares **7 tree-based models** (`RandomForest`, `ExtraTrees`, `XGBoost`, `HistGradientBoosting`, `GradientBoosting`, `DecisionTree`, `AdaBoost`) across **5 preprocessing configurations (`C1`-`C5`)** and **3 classical baselines** (`Ridge`, `Seasonal-Naive`, per-store `ETS`).
-- Conducts controlled **feature ablation** for the `Customers` variable and seasonal/promotional features using chronological 80/20 splits and 5-fold `TimeSeriesSplit`.
-- Includes Diebold-Mariano significance tests (Newey-West HAC, Holm-Bonferroni), sensitivity analysis, SHAP interpretability, and automatic checkpoint/resume support.
+- Enforces **whole-date chronological splits** and **unique-date 5-fold `TimeSeriesSplit`** so stores on the same date never leak across train and validation sets, with controlled ablation for `Customers` and seasonal/promotional features.
+- Includes `compare_splits.py` to evaluate 70:30, 80:20, and 90:10 chronological Random Forest splits with train-test generalization gaps and visual diagnostics.
+- Supports hash-isolated checkpoint/resume, Diebold-Mariano significance tests (Newey-West HAC, Holm-Bonferroni), sensitivity analysis, SHAP interpretability, and includes the reference paper in `docs/`.
 
 ---
 

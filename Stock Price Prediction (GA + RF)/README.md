@@ -1,98 +1,90 @@
-# BBCA Stock Price Direction Prediction — GA + Random Forest Pipeline
+<div align="center">
 
-📊 **Advanced Machine Learning Pipeline** for predicting the daily price movement direction of BBCA (Bank Central Asia) stock, using a custom **Genetic Algorithm (GA)** for evolutionary feature selection, **Random Forest (RF)** for classification, and **Decision Threshold Tuning**.
+# BBCA Stock Price Direction Prediction (GA + Random Forest)
 
-> **Objective:** Maximize trading prediction precision and system stability while controlling risk (False Positives) across multiple data split scenarios.
+**Quantitative ML pipeline predicting daily price direction of BBCA (Bank Central Asia) using a custom Genetic Algorithm for feature selection, Random Forest classification, and decision threshold tuning.**
+
+![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-F7931E?logo=scikitlearn&logoColor=white)
+![yfinance](https://img.shields.io/badge/Data-Yahoo%20Finance-6001D2)
+![Optimization: GA](https://img.shields.io/badge/Feature%20Selection-Genetic%20Algorithm-2E7D32)
+
+**[Detailed Research Log](DOCUMENTATION.md)** · [CLI Execution Log](experiment_log.md) · [CSV Metrics](output/data/) · [Generated Charts](output/charts/)
+
+</div>
 
 ---
 
-## 🧬 Architectural Overview
+## Overview
 
-The project implements a complete, end-to-end quantitative machine learning pipeline:
+Predicting daily equity direction on emerging-market blue chips like **BBCA (Bank Central Asia)** is noisy: feeding dozens of correlated technical indicators directly into a classifier leads to overfitting and costly false-positive buy signals.
 
+This pipeline pairs a **custom Genetic Algorithm (GA)** with **Time-Series Cross-Validation**, **Random Forest**, and **post-hoc decision threshold tuning** to prune 96 engineered technical features down to compact, high-signal subsets while benchmarking stability across `80/20`, `75/25`, and `70/30` chronological splits (2018-02-01 to 2026-06-25).
+
+## Pipeline Architecture
+
+```mermaid
+flowchart LR
+    DATA[BBCA Daily OHLCV<br/>Yahoo Finance 2018-2026] --> FE[Technical Indicators<br/>96 lagged features: RSI, MACD, BB, etc.]
+    FE --> SPLIT[Chronological Splits<br/>80/20 · 75/25 · 70/30]
+    SPLIT --> GA[Custom Genetic Algorithm<br/>Binary feature-mask evolution]
+    GA --> RF[Random Forest Classifier<br/>TimeSeriesSplit tuning]
+    RF --> TH[Decision Threshold Tuning<br/>Precision vs. Recall trade-off]
+    TH --> OUT[Evaluation Artifacts<br/>ROC-AUC · Ablation · Multi-seed CSVs & Charts]
 ```
-                           [ Technical Indicators Extraction ]
-                             (RSI, MACD, Bollinger Bands)
-                                          |
-                                          v
-                           [ Evolutionary Feature Selection ]
-                             (Custom Genetic Algorithm)
-                                          |
-                                          v
-                            [ Hyperparameter Tuning ]
-                           (Time-Series Cross Validation)
-                                          |
-                                          v
-                            [ Random Forest Classifier ]
-                                          |
-                                          v
-                            [ Decision Threshold Tuning ]
-                          (Optimizing Precision vs Recall)
-```
 
-1.  **Technical Indicator Extraction**: Generates lagged indicators from Yahoo Finance price history (`yfinance`).
-2.  **Genetic Algorithm (GA)**: Evolves binary feature-selection vectors over multiple generations to find the most predictive subset of technical indicators, minimizing overfitting.
-3.  **Random Forest Classifier**: The core predictive model, tuned via randomized search.
-4.  **Threshold Tuning**: Shifts the default classification boundary (0.5 probability) to optimize precision, ensuring that "buy" signals are highly reliable.
+## Benchmark Results (`split_scenario_results.csv`)
 
----
+Chronological train/test comparison between the **Baseline Random Forest** (all 96 features) and **RF + GA (seed 42)**:
 
-## 📈 Visualizations & Outputs Guide
+| Split | Model | Features | Accuracy | Balanced Acc. | AUROC | Precision | Recall | F1-Score |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **80/20** | Baseline RF | 96 | 0.6408 | 0.5012 | 0.5981 | 0.3333 | 0.0963 | 0.1494 |
+| **80/20** | **RF + GA (seed 42)** | **48** | **0.6723** | **0.5475** | **0.6101** | **0.5000** | **0.1852** | **0.2703** |
+| **75/25** | Baseline RF | 96 | 0.6518 | 0.5048 | 0.5748 | 0.3636 | 0.0706 | 0.1182 |
+| **75/25** | **RF + GA (seed 42)** | **36** | 0.6479 | 0.5034 | **0.5892** | 0.3514 | **0.0765** | **0.1256** |
+| **70/30** | Baseline RF | 96 | 0.6759 | 0.5234 | 0.5880 | 0.5769 | 0.0735 | 0.1304 |
+| **70/30** | **RF + GA (seed 42)** | **41** | 0.6596 | 0.5151 | 0.5838 | 0.4286 | **0.0882** | **0.1463** |
 
-The directory contains comprehensive graphical analysis located in the [`output/charts/`](./output/charts/) directory:
+*Key takeaway:* On the primary `80/20` chronological split, GA cuts the feature space in half (96 to 48) while lifting AUROC (`0.5981` to `0.6101`), Precision (`0.3333` to `0.5000`), and F1-score (`0.1494` to `0.2703`). Full multi-seed runs and threshold curves are archived in [`output/data/`](output/data/).
 
-*   **`bbca_price_history_chart.png`**: Visualizes BBCA's historical stock price movement alongside overlayed technical indicator baselines.
-*   **`ga_fitness_chart.png`**: Displays the GA fitness score evolution (best and average) across generations, proving convergence.
-*   **`ga_seed_comparison_chart.png`**: Compares the results of genetic algorithm optimization across multiple random seeds to validate the search stability.
-*   **`selected_features_frequency_chart.png`**: Analyzes which technical indicators (e.g., RSI, MACD) were most frequently selected by the GA across runs, establishing feature importance.
-*   **`rf_optimization_comparison_chart.png`**: Compares the out-of-sample performance of the baseline Random Forest model versus the GA-selected, hyperparameter-tuned model.
-*   **`roc_curve_chart.png`**: Displays the Receiver Operating Characteristic (ROC) curve and Area Under the Curve (AUC) for all scenarios.
-*   **`confusion_matrix_comparison.png`**: Compares True Positives, False Positives, True Negatives, and False Negatives across different split scenarios (80/20, 75/25, 70/30) and decision thresholds.
-*   **`ablation_study_chart.png`**: Illustrates model performance variations when specific groups of features are programmatically removed (Ablation Study).
-*   **`recent_estimation_chart.png`**: Shows the latest model prediction direction against the actual price action for the most recent trading periods.
+## Visual Diagnostics
 
----
+| GA Convergence | Model Optimization Comparison |
+|---|---|
+| ![GA Fitness Evolution](output/charts/ga_fitness_chart.png) | ![RF Optimization Comparison](output/charts/rf_optimization_comparison_chart.png) |
 
-## 📊 Performance Scenarios & Data Directory
+| ROC Curves | Ablation Study |
+|---|---|
+| ![ROC Curve](output/charts/roc_curve_chart.png) | ![Ablation Study](output/charts/ablation_study_chart.png) |
 
-All numerical metrics and experimental records are structured as CSV logs in the [`output/data/`](./output/data/) directory:
+All 9 generated charts live in [`output/charts/`](output/charts/):
+- `bbca_price_history_chart.png` (historical BBCA price & technical overlays)
+- `ga_fitness_chart.png` & `ga_seed_comparison_chart.png` (evolutionary convergence & multi-seed stability)
+- `selected_features_frequency_chart.png` (most consistently selected technical indicators)
+- `rf_optimization_comparison_chart.png`, `roc_curve_chart.png`, `confusion_matrix_comparison.png`
+- `ablation_study_chart.png` & `recent_estimation_chart.png`
 
--   `experiment_results.csv`: General performance metrics (Accuracy, Balanced Accuracy, F1-Score, ROC-AUC) for all runs.
--   `ga_fitness_history.csv`: Numerical log of fitness scores per generation.
--   `split_scenario_results.csv`: Comparative metrics across different data splits (80/20, 75/25, 70/30).
--   `threshold_tuning_results.csv`: Precision, Recall, and F1 trade-offs evaluated at thresholds from 0.0 to 1.0.
+## Installation & Execution
 
----
+**Requirements:** Python 3.9+ and internet access (to fetch BBCA market data via `yfinance`).
 
-## 🛠️ Installation & Execution
-
-### Prerequisites
-- Python 3.9 or higher
-- Internet connection (to download stock data automatically via Yahoo Finance API)
-
-### Dependencies
-Install the required packages using pip:
 ```bash
+cd "Stock Price Prediction (GA + RF)"
 pip install yfinance pandas numpy scikit-learn matplotlib
-```
-
-### Run the Pipeline
-Execute the main script to run the feature extraction, GA optimization, model training, and chart rendering:
-```bash
 python main.py
 ```
 
----
+## Directory Structure
 
-## 📂 Directory Structure
-
-```
+```text
 Stock Price Prediction (GA + RF)/
-├── README.md              # This guide
-├── main.py                # Main execution script
-├── DOCUMENTATION.md       # Detailed research progress log
-├── experiment_log.md      # CLI execution log output
+├── README.md              # Project overview & benchmark summary
+├── main.py                # End-to-end feature extraction, GA, RF, and chart pipeline
+├── DOCUMENTATION.md       # Detailed research methodology and progress log
+├── experiment_log.md      # Full CLI execution output log
 └── output/
-    ├── charts/            # Renders of all evaluation plots (PNG)
-    └── data/              # CSV logs of fitness history and tuning metrics
+    ├── charts/            # 9 evaluation & diagnostic PNG plots
+    └── data/              # experiment_results.csv, ga_fitness_history.csv,
+                           # split_scenario_results.csv, threshold_tuning_results.csv
 ```

@@ -1,109 +1,105 @@
-# 🌿 NusaCarbon - Tokenized Carbon Credit Platform
+<div align="center">
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php)](https://php.net)
-[![MySQL Version](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql)](https://mysql.com)
-[![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?style=flat-square&logo=docker)](https://docker.com)
-[![Railway](https://img.shields.io/badge/Deployment-Railway-0B0D0E?style=flat-square&logo=railway)](https://railway.app)
+# NusaCarbon Web
 
-NusaCarbon is a complete end-to-end marketplace mock-up for tokenized carbon credits (tCO₂e) aimed at mitigating climate change. Built specifically for the Indonesian market, it bridges the gap between environmental project owners and corporate buyers through a transparent, immutable, blockchain-inspired mock ledger. 
+**End-to-end tokenized carbon credit (`tCO2e`) marketplace with Role-Based Access Control, dMRV workflows, and an append-only SHA-256 mock blockchain ledger.**
 
-The application implements a robust **Role-Based Access Control (RBAC)** architecture and digital **Monitoring, Reporting & Verification (dMRV)** workflows.
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?logo=railway&logoColor=white)
 
-## 📂 Repository Structure
-
-This repository contains two main segments demonstrating the UI prototype and the fully functional backend:
-
-- **`NusaCarbon-HTML-CSS/`** : Contains the static wireframes, mockups, and pure frontend templates built from scratch before system integration.
-- **`nusacarbon-web/`** : Contains the fully functional Native PHP & MySQL Application. This is the core engine comprising the authentic blockchain simulations, database connections, and business logic.
-
-> **Note:** All deployment and advanced functionality resides exclusively within the `nusacarbon-web` directory.
+</div>
 
 ---
 
-## 🏗 System Architecture & Features
+## Overview
 
-The platform operates using four distinct user archetypes. Each acts within a closed ecosystem that maintains strict segregation of capabilities:
+NusaCarbon Web is the web portal of the **NusaCarbon** ecosystem (paired with [`../Nusa Carbon Mobile`](../Nusa%20Carbon%20Mobile/)). Built intentionally with vanilla PHP 8.2 and MySQL 8.0 without heavy framework abstraction, it connects environmental project owners, independent verifiers, platform administrators, and corporate/personal carbon buyers inside a transparent dMRV and token-lifecycle workflow.
 
-1. **Buyer (Corporate & Personal)**
-   - Access to the public Carbon Marketplace.
-   - Generation of unique cryptographic wallet addresses.
-   - Capability to purchase carbon tokens and permanently **Retire** (burn) them from circulation.
-   - Automatic generation of verified Carbon Offset Certificates upon retirement.
+## System Architecture & RBAC Workflow
 
-2. **Project Owner**
-   - Submit new environmental projects (e.g., Forestry, Mangroves, Renewable Energy).
-   - Track project validation status and view minted total token issuances.
+```mermaid
+flowchart LR
+    PO[Project Owner<br/>Submit forestry/mangrove/RE project] --> VER[Verifier / Auditor<br/>dMRV due diligence & token minting]
+    ADM[Administrator<br/>KYC approval & oversight] -.-> PO & BUY
+    VER --> MKT[Carbon Marketplace<br/>Verified tCO2e tokens]
+    MKT --> BUY[Buyer<br/>Purchase & permanently retire tokens]
+    BUY --> CERT[Verified Carbon Offset Certificate]
+    VER & BUY --> LEDGER[(blockchain_ledger<br/>Append-only SHA-256 hash chain)]
+```
 
-3. **Verifier (Independent Auditor)**
-   - Conduct strict due diligence on pending environmental projects.
-   - Execute the **Token Minting** process upon successful project verification.
+### User Roles
 
-4. **Administrator**
-   - Platform oversight and **Customer Due Diligence (KYC)**.
-   - Approve or Reject new user registrations to ensure corporate compliance.
+| Role | Capabilities |
+|---|---|
+| **Buyer (Corporate & Personal)** | Browse the public Carbon Marketplace, generate cryptographic wallet addresses, purchase tokens, permanently **Retire** (burn) credits, and receive verified Carbon Offset Certificates. |
+| **Project Owner** | Submit environmental projects (Forestry, Mangroves, Renewable Energy), upload dMRV evidence, and track verification and minted token issuance. |
+| **Verifier (Independent Auditor)** | Review pending environmental submissions, perform due diligence, and trigger **Token Minting** upon approval. |
+| **Administrator** | Oversee platform activity, execute **KYC** checks, and approve or reject new user registrations. |
 
-### ⛓ The Blockchain Ledger Simulation
-NusaCarbon utilizes a specialized SQL table (`blockchain_ledger`) intentionally designed to mimic blockchain dynamics. 
-- **Append-Only:** No `UPDATE` or `DELETE` queries are ever executed against the ledger.
-- **Cryptographic Hashing:** Every transaction calculates a SHA-256 hash derived from the `(previous_hash + sender + receiver + amount + timestamp)`, ensuring immutability and complete provenance tracking.
+### Append-Only Blockchain Ledger Simulation
 
----
+The `blockchain_ledger` SQL table enforces blockchain-like provenance:
+- **Append-only integrity:** Application code never executes `UPDATE` or `DELETE` against ledger entries.
+- **Chained SHA-256 hashing:** Every record computes `SHA-256(previous_hash + sender + receiver + amount + timestamp)` to link transactions into a verifiable chain.
 
-## 🛠 Technology Stack
+## Technology Stack
 
-This project was intentionally engineered using a fundamental (Vanilla) architecture to demonstrate core web execution without framework abstraction overhead:
+| Layer | Technology |
+|---|---|
+| **Backend** | PHP 8.2 (Procedural & PDO Object-Oriented Hybrid) |
+| **Database** | MySQL 8.0 (Relational schema with `schema.sql` & `seed.sql`) |
+| **Frontend** | HTML5, CSS3 custom properties (glassmorphism & gradients), Vanilla JavaScript, Lucide Icons |
+| **Infrastructure** | Docker Compose (local development), Nixpacks on Railway (cloud deployment) |
 
-- **Backend Logic:** PHP 8.2 (Procedural & PDO Object-Oriented Hybrid)
-- **Database:** MySQL 8.0 (Strict Relational PDM)
-- **Frontend UI/UX:** HTML5, Premium CSS3 Variables (Glassmorphism & Gradients), Vanilla JavaScript.
-- **Iconography:** Lucide Icons (CDN)
-- **Containerization & CI/CD:** Docker Compose (Local) and Nixpacks (Railway Cloud Deployment).
+## Getting Started (Local Development)
 
----
+The fastest way to run the full PHP + MySQL stack locally is Docker Compose.
 
-## 🚀 Getting Started (Local Development)
+```bash
+git clone https://github.com/mnaufalzaki/CS-Fundamentals-UNAIR.git
+cd CS-Fundamentals-UNAIR/NusaCarbonWEB/nusacarbon-web
+docker compose up -d
+```
 
-The preferred method for local execution is through Docker, which orchestrates both the PHP/Apache server and the MySQL database environment seamlessly.
+The container automatically initializes `schema.sql` and `seed.sql`. Open **`http://localhost:8000`** in your browser.
 
-### Installation
-1. Clone this repository and navigate to the project directory:
-   ```bash
-   git clone https://github.com/Skyiop1/CS-Fundamentals-UNAIR.git
-   cd CS-Fundamentals-UNAIR/NusaCarbonWEB/nusacarbon-web
-   ```
-2. Build and spin up the Docker containers:
-   ```bash
-   docker compose up -d
-   ```
-3. The server will initialize and automatically run the `schema.sql` and `seed.sql` inside the database.
-4. Access the platform via your browser at: **http://localhost:8000**
+### Pre-Seeded Demo Accounts
 
----
+All demo accounts share the password **`password123`**:
 
-## ☁️ Production Deployment (Railway)
-
-NusaCarbon is highly optimized for deployment on [Railway.app](https://railway.app/).
-
-1. Connect your GitHub repository to Railway.
-2. Provision a **MySQL Database** service on Railway.
-3. In your Web Service settings, define the following **Root Directory**:
-   `/NusaCarbonWEB/nusacarbon-web`
-4. In your Web Service **Variables/Environment** tab, simply reference:
-   `MYSQL_PUBLIC_URL` pointing strictly to your Railway MySQL Database service URL.
-5. Railway's Nixpacks will detect the `composer.json`, automatically build the PHP 8.2 environment, inject `pdo_mysql` extensions, and safely expose the web application.
-
----
-
-## 🔐 Pre-Seeded Default Users
-
-For immediate testing, evaluate the system using the pre-seeded mockup accounts. The password for all accounts below is exclusively **`password123`**:
-
-| User Persona | Email Address | Assigned Role |
-| :--- | :--- | :--- |
+| Persona | Email | Role |
+|---|---|---|
 | **Buyer** | `buyer@nusacarbon.id` | Buyer |
-| **Project Owner**| `owner@nusacarbon.id` | Project Owner |
-| **Verifier** | `verifier@nusacarbon.id` | Verifier/Auditor |
-| **Administrator**| `admin@nusacarbon.id` | Global Admin |
+| **Project Owner** | `owner@nusacarbon.id` | Project Owner |
+| **Verifier** | `verifier@nusacarbon.id` | Verifier / Auditor |
+| **Administrator** | `admin@nusacarbon.id` | Global Admin |
 
----
-*Developed for Academic & Computer Science Fundamental Demonstrations @ Universitas Airlangga (UNAIR).*
+## Production Deployment (Railway)
+
+1. Connect `CS-Fundamentals-UNAIR` to [Railway](https://railway.app/).
+2. Provision a **MySQL Database** service.
+3. Set the Web Service **Root Directory** to `/NusaCarbonWEB/nusacarbon-web`.
+4. Add the environment variable `MYSQL_PUBLIC_URL` pointing to the Railway MySQL service.
+5. Railway Nixpacks detects `composer.json`, provisions PHP 8.2 with `pdo_mysql`, and deploys the portal.
+
+## Repository Structure
+
+```text
+NusaCarbonWEB/
+├── README.md                  # This documentation
+├── NusaCarbon-HTML-CSS/       # Early static HTML/CSS wireframes and UI mockups
+└── nusacarbon-web/            # Full PHP 8.2 + MySQL 8.0 application (core engine)
+    ├── admin/                 # Administrator & KYC views
+    ├── buyer/                 # Buyer dashboard, marketplace, retirement & certificates
+    ├── owner/                 # Project owner submission & tracking views
+    ├── api/                   # Internal API endpoints
+    ├── includes/              # Shared PDO connection, auth guards, and ledger helpers
+    ├── assets/                # CSS, JS, and visual assets
+    ├── docker-compose.yml     # Local PHP/Apache + MySQL orchestration
+    ├── composer.json          # Railway Nixpacks PHP runtime definition
+    └── nusacarbon_backup.sql  # Database schema & seed backup
+```
+
+*Note: All production logic and deployment configuration reside inside `nusacarbon-web/`.*

@@ -1,73 +1,108 @@
-# NusaCarbon Mobile App
+<div align="center">
 
-📱 **Flutter Mobile Application** for NusaCarbon — Indonesia's blockchain-inspired carbon credit token marketplace.
+# NusaCarbon Mobile
 
-> **Tagline:** "Transparent. Verified. Tokenized Carbon Credits."
+**Flutter mobile client and Spring Boot API backend for NusaCarbon: Indonesia's tokenized carbon credit marketplace with dMRV workflows.**
 
----
+*Transparent. Verified. Tokenized Carbon Credits.*
 
-## 📋 Overview
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-Client-0175C2?logo=dart&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-Backend%20API-6DB33F?logo=springboot&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Android APK](https://img.shields.io/badge/Android-Release%20APK-3DDC84?logo=android&logoColor=white)
 
-NusaCarbon Mobile is the client-side mobile application of the NusaCarbon ecosystem. It is designed to provide project owners and buyers with a seamless interface for managing tokenized carbon credits, submitting digital Monitoring, Reporting & Verification (dMRV) documents, and visualizing impact metrics.
+**[Download Prebuilt Android APK](NusaCarbon-APP.apk)** · [Brand Guidelines](nusacarbon_app/Nusacarbon%20brand%20guidelines.md) · [System Instructions](nusacarbon_app/Nusacarbon%20system%20instructions.md)
 
----
-
-## 💎 Features
-
-- **Dashboard & Portfolio Tracking**: Emerald-to-teal visual indicators showing active carbon portfolio value, token distributions, and historical transaction graphs.
-- **dMRV Submissions**: Dedicated project upload interface for environmental verification documents.
-- **Blockchain Simulator**: Interactive local simulation showing mock transaction hash updates, blocks confirmation, and blockchain ledger state.
-- **Wallet & Token Manager**: Purchase, trade, and retire carbon tokens directly from the app interface.
-- **Dockerized Backend Integration**: Works seamlessly with the Spring Boot API service running in containerized environments.
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## Overview
 
-- **Framework**: [Flutter](https://flutter.dev/) (Dart)
-- **Local Databases**: SQLite / shared_preferences
-- **State Management**: Provider / BLoC
-- **API Client**: HTTP package with local service integration
-- **Styling**: Emerald brand design guidelines
+NusaCarbon Mobile is the mobile client and REST API backend of the **NusaCarbon** ecosystem (paired with the PHP/MySQL web portal in [`../NusaCarbonWEB`](../NusaCarbonWEB/)). It gives environmental project owners and carbon credit buyers a mobile interface to track carbon portfolios, upload digital Monitoring, Reporting & Verification (dMRV) documentation, and simulate tokenized carbon credit issuance and retirement.
 
----
+## System Architecture
 
-## 🚀 Getting Started
+```mermaid
+flowchart LR
+    subgraph Mobile["Flutter Mobile App (nusacarbon_app/nusacarbon)"]
+        UI[Emerald UI & Dashboards]
+        DMRV[dMRV Upload Forms]
+        WALLET[Token Wallet & Retirement]
+        LOCAL[(SQLite / SharedPreferences)]
+    end
+
+    subgraph Backend["Spring Boot API (NusaCarbon 2/)"]
+        API[REST Controllers]
+        LEDGER[Mock Blockchain Ledger Service]
+        SEED[Data Seeder]
+    end
+
+    UI & DMRV & WALLET --> LOCAL
+    UI & DMRV & WALLET -->|HTTP / JSON| API
+    API --> LEDGER
+```
+
+## Key Features
+
+- **Portfolio & Impact Dashboard:** Tracks active carbon credit holdings (`tCO2e`), token distribution, and historical transaction activity using the NusaCarbon emerald-to-teal design system.
+- **dMRV Project Submissions:** Mobile upload workflow for environmental verification documents and project metadata.
+- **Token Wallet & Ledger Simulation:** Buy, trade, and permanently retire carbon credit tokens with simulated transaction hashes and confirmation states.
+- **Dockerized Spring Boot Backend:** Companion Java Spring Boot service (`NusaCarbon 2/`) ready to run locally with Maven Wrapper or Docker Compose.
+- **Ready-to-Install Android APK:** Includes a compiled release build (`NusaCarbon-APP.apk`) for quick testing on Android devices.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Mobile Client** | Flutter 3.x (Dart), Provider / BLoC state management, HTTP client |
+| **Local Persistence** | SQLite, `shared_preferences` |
+| **Backend Service** | Java Spring Boot (Maven), Docker Compose |
+| **Design System** | Custom NusaCarbon Emerald Brand Guidelines |
+
+## Getting Started
 
 ### Prerequisites
 
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) (3.x recommended)
-- Android Studio / VS Code with Dart & Flutter extensions
-- Android Emulator / physical device for testing
+- Android Studio / VS Code with Flutter & Dart extensions (plus Android Emulator or physical device)
+- Java JDK 17+ and Docker (optional, for running the local Spring Boot backend)
 
-### Installation
+### 1. Run the Flutter Mobile App
 
-1. Navigate to the project directory:
-   ```bash
-   cd "Nusa Carbon Mobile/nusacarbon_app/nusacarbon"
-   ```
-2. Fetch Dart dependencies:
-   ```bash
-   flutter pub get
-   ```
-3. Run the application:
-   ```bash
-   flutter run
-   ```
-
----
-
-## 📂 Directory Structure
-
+```bash
+cd "Nusa Carbon Mobile/nusacarbon_app/nusacarbon"
+flutter pub get
+flutter run
 ```
+
+### 2. Run the Spring Boot Backend (Optional)
+
+```bash
+cd "Nusa Carbon Mobile/NusaCarbon 2"
+docker compose up -d
+# or with Maven Wrapper:
+./mvnw spring-boot:run
+```
+
+## Directory Structure
+
+```text
 Nusa Carbon Mobile/
-├── README.md                              # This file
+├── NusaCarbon-APP.apk                        # Prebuilt Android release APK
+├── README.md                                 # Project documentation
 ├── nusacarbon_app/
-│   ├── Nusacarbon brand guidelines.md     # Styling & UI guidelines
-│   ├── Nusacarbon system instructions.md  # System setup files
-│   └── nusacarbon/                        # Flutter project root
-│       ├── lib/                           # Source files
-│       ├── android/                       # Android configuration
-│       ├── ios/                           # iOS configuration
-│       └── web/                           # Web deployment files
+│   ├── Nusacarbon brand guidelines.md        # UI & emerald color palette specs
+│   ├── Nusacarbon system instructions.md     # Architecture & setup notes
+│   └── nusacarbon/                           # Flutter application root
+│       ├── lib/                              # Dart source code
+│       ├── android/                          # Android build config
+│       ├── ios/                              # iOS build config
+│       └── web/                              # Web build target
+└── NusaCarbon 2/                             # Companion Spring Boot API backend
+    ├── src/                                  # Java source code
+    ├── pom.xml                               # Maven dependencies
+    ├── docker-compose.yml                    # Container orchestration
+    └── update_seeder.py                      # Seeder helper script
 ```

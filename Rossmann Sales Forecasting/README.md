@@ -110,16 +110,17 @@ Rossmann Sales Forecasting/
 │   └── Albassam_2026_Retail_Sales_Forecasting_Tree_Based_ML.pdf
 ├── src/
 │   ├── config.py             # Konstanta eksperimen, regex C4/C5, path output
-│   ├── data_loader.py        # Merge train + store, sorting kronologis, split 80/20
+│   ├── data_loader.py        # Merge train + store (auto-detect ','/';' & format tanggal), split kronologis batas tanggal utuh
 │   ├── preprocessing.py      # Pipeline fold-safe C1-C5
 │   ├── models.py             # 7 model tree-based dengan konfigurasi paper
-│   ├── baselines.py          # Ridge Regression, Seasonal-Naive, per-store ETS
+│   ├── baselines.py          # Ridge Regression, Seasonal-Naive, per-store ETS (CV pada tanggal unik)
 │   ├── metrics.py            # MAE, RMSE, RMSE%, R²
-│   ├── evaluation.py         # Engine benchmark + auto-checkpoint/resume
+│   ├── evaluation.py         # Engine benchmark, CV tanggal unik, dan checkpoint/resume berbasis hash
 │   ├── statistics.py         # Diebold-Mariano (Newey-West HAC lag=7) + Holm
 │   ├── sensitivity.py        # Sensitivity analysis (Tabel 12)
 │   └── interpretability.py   # Actual vs Predicted, Feature Importance, SHAP
-├── run_experiments.py        # Orchestrator CLI utama
+├── run_experiments.py        # Orchestrator CLI utama (C1-C5, ablasi, baseline, DM, sensitivitas, SHAP)
+├── compare_splits.py         # Perbandingan split kronologis 70:30, 80:20, dan 90:10 (Random Forest C3)
 ├── requirements.txt
 └── README.md
 ```
@@ -128,42 +129,17 @@ Rossmann Sales Forecasting/
 
 ## Cara Menjalankan
 
-### Perbandingan pembagian training dan testing
-
-Gunakan `compare_splits.py` untuk eksperimen tambahan Random Forest C3 tanpa `Customers`.
-Program membandingkan pembagian kronologis 70:30, 80:20, dan 90:10 pada batas tanggal
-utuh. Untuk setiap pembagian, tersedia metrik **training dan testing** (MAE, RMSE,
-RMSE%, R²), persentase baris aktual, rentang tanggal, serta selisih R² dan RMSE.
-
-```bash
-# Uji cepat dengan 25 toko dan 20 pohon; hasil ini hanya untuk mengecek kode
-python compare_splits.py --sample-stores 25 --n-estimators 20
-
-# Eksperimen data penuh dengan 100 pohon
-python compare_splits.py --n-jobs 4
-```
-
-Hasil tersimpan di subfolder bertanggal dalam `outputs/split_comparison/`:
-`train_test_metrics.csv`, `generalization_gaps.csv`, grafik perbandingan
-R²/RMSE/MAE, dan grafik aktual versus prediksi untuk ketiga split.
-Tambahkan `--include-customers` hanya jika ingin menguji skenario pelanggan
-aktual; `--skip-plots` hanya untuk pengujian tanpa grafik. Rasio nominal dapat
-sedikit berbeda dari persentase baris aktual karena semua toko pada tanggal yang
-sama ditempatkan di sisi pembagian yang sama. Periode testing pada ketiga rasio
-berbeda, sehingga angka testing **tidak boleh ditafsirkan sebagai pemilihan
-rasio terbaik yang berlaku umum**.
-
 ### 1. Persiapan Dataset & Dependensi
-Unduh dataset [Rossmann Store Sales (Kaggle)](https://www.kaggle.com/c/rossmann-store-sales) lalu ekstrak `train.csv` dan `store.csv` ke folder `data/`.
+Unduh dataset [Rossmann Store Sales (Kaggle)](https://www.kaggle.com/c/rossmann-store-sales) lalu ekstrak `train.csv` dan `store.csv` ke folder `data/`. Loader otomatis mengenali pemisah koma (`,`) maupun titik koma (`;`), serta format tanggal ISO (`YYYY-MM-DD`) maupun `dd/mm/yyyy`.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Mode Eksekusi (Dengan Auto-Checkpoint & Resume)
-Pipeline otomatis menyimpan hasil dan prediksi setiap selesai 1 kombinasi `(Skenario, Konfigurasi, Model)` ke `outputs/checkpoints/`. Jika proses dihentikan (`Ctrl + C`), jalankan ulang perintah yang sama dan model yang sudah selesai akan dilewati otomatis (`RESUMED`).
+### 2. Benchmark Utama & Ablasi (`run_experiments.py`)
+Pipeline otomatis menyimpan hasil dan prediksi setiap selesai 1 kombinasi `(Skenario, Konfigurasi, Model)` ke `outputs/checkpoints/<run_hash>/`. Checkpoint dipisahkan menurut hash data dan pengaturan eksperimen (jumlah pohon, cakupan data, dan opsi CV), sehingga perubahan parameter tidak akan mencampur hasil lama. Jika proses dihentikan (`Ctrl + C`), jalankan ulang perintah yang sama dan model yang sudah selesai akan dilewati otomatis (`RESUMED`).
 
-Checkpoint sekarang dipisahkan menurut hash data dan pengaturan eksperimen. Perubahan jumlah pohon, cakupan data, atau opsi CV menggunakan checkpoint berbeda. Tabel ablasi implementasi membandingkan **C3 dengan C5**, sehingga perbedaan utamanya adalah penghapusan atribut promosi/musiman; angka C3–C4 pada artikel tetap merupakan hasil artikel.
+Catatan ablasi kode: tabel ablasi implementasi (`table7_seasonality_ablation_c3_vs_c5.csv`) dan uji Diebold-Mariano membandingkan **C3 dengan C5** agar perbedaan satu-satunya adalah penghapusan fitur promosi/musiman; angka perbandingan C3 vs C4 pada bagian hasil di atas tetap merujuk langsung ke artikel.
 
 ```bash
 # 1. Uji cepat (smoke test 25 toko, ~20 detik)
@@ -180,9 +156,27 @@ python3 run_experiments.py --n-jobs 4
 python3 run_experiments.py --skip-cv --n-jobs 4
 ```
 
-Opsi CLI utama:
+Opsi CLI utama `run_experiments.py`:
 - `--models`: pilih subset model (contoh: `--models RandomForest ExtraTrees`).
 - `--configs`: pilih subset konfigurasi (`C1` sampai `C5`).
 - `--scenarios`: `without`, `with`, atau `both` (default).
 - `--n-jobs`: jumlah thread CPU paralel (default `4` untuk mencegah swap RAM).
 - `--force-rerun`: abaikan checkpoint dan hitung ulang dari awal.
+
+### 3. Perbandingan Split Kronologis 70:30, 80:20, dan 90:10 (`compare_splits.py`)
+Gunakan `compare_splits.py` untuk eksperimen tambahan Random Forest C3 tanpa `Customers` guna mengamati *generalization gap* antar rasio pembagian kronologis pada batas tanggal utuh. Untuk setiap rasio, skrip mencatat metrik **training dan testing** (`MAE`, `RMSE`, `RMSE%`, `R²`), persentase baris aktual, rentang tanggal, serta selisih `R²` dan `RMSE`.
+
+```bash
+# Uji cepat dengan 25 toko dan 20 pohon (hanya untuk mengecek kode)
+python3 compare_splits.py --sample-stores 25 --n-estimators 20
+
+# Eksperimen data penuh dengan 100 pohon
+python3 compare_splits.py --n-jobs 4
+```
+
+Output tersimpan pada subfolder bertanggal di `outputs/split_comparison/`:
+- `train_test_metrics.csv` dan `generalization_gaps.csv`
+- Grafik batang perbandingan `R²`, `RMSE`, dan `MAE` (`comparison_*.png`)
+- Grafik scatter aktual vs prediksi untuk ketiga rasio (`actual_vs_predicted_by_split.png`)
+
+Opsi tambahan: `--include-customers` (menguji skenario dengan `Customers`), `--include-closed` (menyertakan toko tutup), dan `--skip-plots` (tanpa grafik). Rasio nominal dapat sedikit berbeda dari persentase baris aktual karena semua toko pada tanggal yang sama ditempatkan di sisi pembagian yang sama. Karena periode testing pada ketiga rasio berbeda, hasil testing digunakan untuk melihat pola generalisasi, bukan memilih satu rasio terbaik secara universal.

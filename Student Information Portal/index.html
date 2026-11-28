@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Informasi Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">Portal Mahasiswa</div>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="beranda" class="hero">
+            <div class="container">
+                <h1>Selamat Datang di Portal Informasi Mahasiswa</h1>
+                <p>Temukan data akademik, profil, dan hubungi layanan kemahasiswaan dengan mudah dan cepat melalui
+                    portal terpadu kami.</p>
+            </div>
+        </section>
+
+        <section id="kontak">
+            <div class="container">
+                <div class="contact-box">
+                    <h2>Hubungi Kami</h2>
+                    <div id="success-banner" class="success-banner">Pesan Anda berhasil dikirim!</div>
+                    <form id="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="nama">Nama</label>
+                            <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                            <span class="error-msg" id="nama-error">Nama wajib diisi</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="contoh@email.com">
+                            <span class="error-msg" id="email-error">Email tidak valid</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" rows="5" placeholder="Tuliskan pesan Anda"></textarea>
+                            <span class="error-msg" id="pesan-error">Pesan wajib diisi</span>
+                        </div>
+                        <button type="submit">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="profil">
+            <div class="container">
+                <div class="card student-card">
+                    <div class="card-header">
+                        <img src="IMG_0271.png" alt="Foto Profil" class="avatar">
+                        <h2>Naufal Zaki</h2>
+                        <p>NIM: 187241115</p>
+                    </div>
+                    <button id="toggle-detail">Lihat Detail</button>
+                    <div id="detail-info" class="hidden">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>IPK</strong>
+                                <span>4.00</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Semester</strong>
+                                <span>4</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Jurusan</strong>
+                                <span>Sistem informasi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Naufal Zaki. Portal Informasi Mahasiswa.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

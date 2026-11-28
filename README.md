@@ -31,17 +31,27 @@ flowchart TD
     Primary --> P3[Academic Advising DSS]
     Primary --> P4[Stock Price Prediction]
     Primary --> P5[Rossmann Sales Forecasting]
+    Primary --> P6[Sistem Informasi Perpustakaan]
+    Primary --> P7[Jadwal Ujian Mobile]
 
     Coursework --> C1[Data Preprocessing]
     C1 --> D1[Data Normalization]
     C1 --> D2[Feature Extraction & Selection]
     C1 --> D3[Imbalanced Data Handling]
 
-    Coursework --> C2[Machine Learning Models]
+    Coursework --> C2[Machine Learning & Deep Learning]
     C2 --> D4[Decision Tree Classification]
     C2 --> D5[Wine Quality Classification]
     C2 --> D6[Car Price Prediction]
     C2 --> D7[Clustering & Customer Segmentation]
+    C2 --> D8[Deep Learning Classification]
+
+    Coursework --> C3[Systems, Web, Networks & OOP]
+    C3 --> D9[Student Information Portal]
+    C3 --> D10[Customer CRUD Web PHP]
+    C3 --> D11[Blockchain Simulation]
+    C3 --> D12[Computer Networks Packet Tracer]
+    C3 --> D13[OOP Fundamentals Java & Python]
 ```
 
 ---
@@ -90,6 +100,21 @@ An empirical benchmarking, feature ablation, and chronological split study repro
 - Includes `compare_splits.py` to evaluate 70:30, 80:20, and 90:10 chronological Random Forest splits with train-test generalization gaps and visual diagnostics.
 - Supports hash-isolated checkpoint/resume, Diebold-Mariano significance tests (Newey-West HAC, Holm-Bonferroni), sensitivity analysis, SHAP interpretability, and includes the reference paper in `docs/`.
 
+### 6. [`Sistem Informasi Perpustakaan (APSI)`](./Sistem%20Informasi%20Perpustakaan)
+
+A full-stack **Laravel 11 + MySQL** library management system built for the APSI course.
+
+- Manages book catalogs, categories, member roles, multi-book borrowing transactions, and returns.
+- Automates overdue fine calculation with InnoDB relational constraints.
+- Preconfigured for local MySQL and Railway Nixpacks deployment.
+
+### 7. [`Jadwal Ujian Mobile`](./Jadwal%20Ujian%20Mobile)
+
+A cross-platform **Flutter** mobile application for managing university exam schedules on Android and iOS.
+
+- Grouped exam list with filter chips, detail screen, local favorites, and reminder views.
+- Modular architecture separating models, screens, API/database services, and reusable widgets.
+
 ---
 
 ## 📂 Coursework
@@ -97,12 +122,18 @@ An empirical benchmarking, feature ablation, and chronological split study repro
 | Area | Folder | Methods | Description |
 |---|---|---|---|
 | **Data Preprocessing** | [`Data Normalization`](./Data%20Normalization) | Min-Max, Z-Score, Robust Scaling | Scales the Lung Cancer and Shopping datasets to remove numerical scale bias. |
-| **Dimensionality Reduction** | [`Feature Extraction & Selection`](./Feature%20Extraction%20%26%20Selection) | PCA, ANOVA | Reduces dimensions with PCA (95% variance) and selects relevant features with ANOVA tests. |
+| **Dimensionality Reduction** | [`Feature Extraction & Selection`](./Feature%20Extraction%20%26%20Selection) | PCA, ANOVA, Pearson/Spearman | Reduces dimensions with PCA and ranks features with statistical filters. |
 | **Resampling** | [`Imbalanced Data Handling`](./Imbalanced%20Data%20Handling) | Random Over/Undersampling | Handles class imbalance on the Wine Quality dataset with `imbalanced-learn`. |
-| **Classification** | [`Decision Tree Classification`](./Decision%20Tree%20Classification) | Gini & Entropy Decision Trees | Classifies medical patient data, with visualizations of the top split levels. |
+| **Classification** | [`Decision Tree Classification`](./Decision%20Tree%20Classification) | Gini & Entropy Decision Trees | Classifies tabular data with confusion matrix metrics and tree visualization. |
 | **Interactive Dashboard** | [`Wine Quality Classification`](./Wine%20Quality%20Classification) | Streamlit, Plotly | Explores wine chemical properties and predicts quality in real time. |
 | **Regression & Ensembles** | [`Car Price Prediction`](./Car%20Price%20Prediction) | XGBoost, LightGBM | Compares ensemble regressors to predict used car prices, with a Streamlit app. |
 | **Unsupervised Learning** | [`Clustering & Customer Segmentation`](./Clustering%20%26%20Customer%20Segmentation) | K-Means, K-Modes | Segments mall customers and credit card users using Elbow and Silhouette evaluation. |
+| **Deep Learning** | [`Deep Learning Classification`](./Deep%20Learning%20Classification) | TensorFlow / Keras MLP | Reproducible Sequential Dense neural network classifier with full TM12 report. |
+| **Web Frontend** | [`Student Information Portal`](./Student%20Information%20Portal) | HTML5, CSS3, Vanilla JS | Responsive student portal with custom JavaScript contact form validation and PDF docs. |
+| **Web Backend** | [`Customer CRUD Web (PHP)`](./Customer%20CRUD%20Web%20(PHP)) | Native PHP, MySQL | Full relational CRUD web app for customer management (`kota` and `pelanggan` schema). |
+| **Distributed Ledger** | [`Blockchain Simulation`](./Blockchain%20Simulation) | Python (SHA-256, PoW) | From-scratch blockchain with Proof-of-Work mining and smart contract simulation. |
+| **Computer Networks** | [`Computer Networks (Packet Tracer)`](./Computer%20Networks%20(Packet%20Tracer)) | Cisco Packet Tracer | 11 `.pkt` network topologies (subnetting, DHCP, static/dynamic routing, UTS, UAS) + 5 modules. |
+| **OOP Foundations** | [`OOP Fundamentals (Java & Python)`](./OOP%20Fundamentals%20(Java%20%26%20Python)) | Java OOP, Python OOP | 19 Java OOP practicum classes, console `TicTacToe` & `NimGame`, and Python matrix/vector structures. |
 
 ---
 

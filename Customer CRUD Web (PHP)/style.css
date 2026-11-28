@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #222;
+    background: #eef2f5;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #d9e0e6;
+    border-radius: 6px;
+}
+
+.form-container {
+    max-width: 650px;
+}
+
+h1 {
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: 24px;
+    color: #18324a;
+}
+
+h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #18324a;
+}
+
+.bar-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.pesan-sukses,
+.pesan-error {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+.pesan-sukses {
+    color: #155724;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.pesan-error {
+    color: #721c24;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #cfd8e3;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #fff;
+    background: #2f5d8c;
+}
+
+tr:nth-child(even) {
+    background: #f7f9fb;
+}
+
+.aksi {
+    white-space: nowrap;
+}
+
+.data-kosong {
+    text-align: center;
+    color: #666;
+}
+
+.tombol {
+    display: inline-block;
+    min-width: 68px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tombol-tambah {
+    background: #218838;
+}
+
+.tombol-edit {
+    background: #2f5d8c;
+}
+
+.tombol-delete {
+    background: #c0392b;
+}
+
+.tombol-batal {
+    background: #6c757d;
+}
+
+.tombol:hover {
+    opacity: 0.9;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #b8c2cc;
+    border-radius: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-aksi {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+    .container {
+        width: 96%;
+        padding: 14px;
+    }
+
+    .bar-atas {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

@@ -31,7 +31,7 @@ flowchart TD
     Primary --> P3[Academic Advising DSS]
     Primary --> P4[Stock Price Prediction]
     Primary --> P5[Rossmann Sales Forecasting]
-    Primary --> P6[Sistem Informasi Perpustakaan]
+    Primary --> P6[Library Management System]
     Primary --> P7[Jadwal Ujian Mobile]
 
     Coursework --> C1[Data Preprocessing]
@@ -100,9 +100,9 @@ An empirical benchmarking, feature ablation, and chronological split study repro
 - Includes `compare_splits.py` to evaluate 70:30, 80:20, and 90:10 chronological Random Forest splits with train-test generalization gaps and visual diagnostics.
 - Supports hash-isolated checkpoint/resume, Diebold-Mariano significance tests (Newey-West HAC, Holm-Bonferroni), sensitivity analysis, SHAP interpretability, and includes the reference paper in `docs/`.
 
-### 6. [`Sistem Informasi Perpustakaan (APSI)`](./Sistem%20Informasi%20Perpustakaan)
+### 6. [`Library Management System (Laravel & MySQL)`](./Sistem%20Informasi%20Perpustakaan)
 
-A full-stack **Laravel 11 + MySQL** library management system built for the APSI course.
+A full-stack **Laravel 11 + MySQL** library management system built for Information Systems Analysis and Design coursework.
 
 - Manages book catalogs, categories, member roles, multi-book borrowing transactions, and returns.
 - Automates overdue fine calculation with InnoDB relational constraints.
@@ -128,7 +128,7 @@ A cross-platform **Flutter** mobile application for managing university exam sch
 | **Interactive Dashboard** | [`Wine Quality Classification`](./Wine%20Quality%20Classification) | Streamlit, Plotly | Explores wine chemical properties and predicts quality in real time. |
 | **Regression & Ensembles** | [`Car Price Prediction`](./Car%20Price%20Prediction) | XGBoost, LightGBM | Compares ensemble regressors to predict used car prices, with a Streamlit app. |
 | **Unsupervised Learning** | [`Clustering & Customer Segmentation`](./Clustering%20%26%20Customer%20Segmentation) | K-Means, K-Modes | Segments mall customers and credit card users using Elbow and Silhouette evaluation. |
-| **Deep Learning** | [`Deep Learning Classification`](./Deep%20Learning%20Classification) | TensorFlow / Keras MLP | Reproducible Sequential Dense neural network classifier with full TM12 report. |
+| **Deep Learning** | [`Deep Learning Classification`](./Deep%20Learning%20Classification) | TensorFlow / Keras MLP | Reproducible Sequential Dense neural network classifier with full evaluation report. |
 | **Web Frontend** | [`Student Information Portal`](./Student%20Information%20Portal) | HTML5, CSS3, Vanilla JS | Responsive student portal with custom JavaScript contact form validation and PDF docs. |
 | **Web Backend** | [`Customer CRUD Web (PHP)`](./Customer%20CRUD%20Web%20(PHP)) | Native PHP, MySQL | Full relational CRUD web app for customer management (`kota` and `pelanggan` schema). |
 | **Distributed Ledger** | [`Blockchain Simulation`](./Blockchain%20Simulation) | Python (SHA-256, PoW) | From-scratch blockchain with Proof-of-Work mining and smart contract simulation. |

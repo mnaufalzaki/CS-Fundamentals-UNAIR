@@ -1,6 +1,6 @@
 <div align="center">
 
-# Sistem Informasi Perpustakaan (APSI)
+# Library Management System (Laravel & MySQL)
 
 **Web-based library management system built with Laravel 11 and MySQL to digitize book catalogs, member records, borrowing/return workflows, and automated late-fee calculation.**
 
@@ -18,7 +18,7 @@
 
 ## Overview
 
-Built for the **Analisis dan Perancangan Sistem Informasi (APSI)** course at Universitas Airlangga, this Laravel 11 application digitizes end-to-end library operations: cataloging books and categories, managing member roles, recording multi-item book loans, processing returns, and automatically calculating overdue fines. It runs locally with MySQL and includes Nixpacks/Procfile configuration for one-click cloud deployment on Railway.
+Built for **Information Systems Analysis and Design** coursework at Universitas Airlangga, this Laravel 11 application digitizes end-to-end library operations: cataloging books and categories, managing member roles, recording multi-item book loans, processing returns, and automatically calculating overdue fines. It runs locally with MySQL and includes Nixpacks/Procfile configuration for one-click cloud deployment on Railway.
 
 ## System Architecture & Workflow
 

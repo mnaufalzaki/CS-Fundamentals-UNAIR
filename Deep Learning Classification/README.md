@@ -1,6 +1,6 @@
 <div align="center">
 
-# Deep Learning Classification (TM12)
+# Deep Learning Classification
 
 **Supervised tabular classification using a TensorFlow/Keras Sequential Dense Neural Network with reproducible seeding, StandardScaler preprocessing, and full diagnostic reporting.**
 
@@ -16,7 +16,7 @@
 
 ## Overview
 
-Completed for Week 12 (TM12) of Machine Learning coursework at Universitas Airlangga, `TM12_Deep_Learning_187241115.py` implements an end-to-end **Sequential Dense Neural Network** in TensorFlow/Keras. It fixes random seeds (`42`) across Python, NumPy, and TensorFlow for reproducible experiments, audits missing values, standardizes numerical features, trains the neural classifier, and exports confusion matrices and classification reports to `output_tm12/`.
+Completed for Machine Learning coursework at Universitas Airlangga, `TM12_Deep_Learning_187241115.py` implements an end-to-end **Sequential Dense Neural Network** in TensorFlow/Keras. It fixes random seeds (`42`) across Python, NumPy, and TensorFlow for reproducible experiments, audits missing values, standardizes numerical features, trains the neural classifier, and exports confusion matrices and classification reports to `output_tm12/`.
 
 ## Pipeline Flow
 

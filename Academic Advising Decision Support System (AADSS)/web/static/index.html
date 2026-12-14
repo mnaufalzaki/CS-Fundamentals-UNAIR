@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AADSS · Universitas Airlangga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Full-Width Editorial Opening Page -->
+  <div id="landingRoot" class="landing-shell"></div>
+
+  <!-- Dashboard Shell (Pilih Peran & 5 Peran Aktif) -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" aria-label="Navigasi Peran AADSS">
+      <div class="sidebar-brand">
+        <h1 class="brand-title">AADSS Universitas Airlangga</h1>
+        <p class="brand-sub">Academic Advising Decision Support System</p>
+        <button type="button" id="backToLandingBtn" class="sidebar-home-btn">
+          <span>← Kembali ke Halaman Awal</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">PERAN PENGGUNA</div>
+        <select id="sidebarRoleSelect" class="tech-select sidebar-select" aria-label="Pilih peran pengguna">
+          <option value="">Pilih peran</option>
+        </select>
+        <p class="sidebar-note">
+          Simulasi tanpa login: membatasi tampilan sesuai jenjang peran akademik UNAIR.
+        </p>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">RINGKASAN DATA UNAIR</div>
+        <div class="rail-metrics" id="railMetrics">
+          <div class="rail-metric-row">
+            <div class="rail-metric-info">
+              <span>Total Fakultas</span>
+              <small class="rail-metric-sub">Kampus A, B, dan C</small>
+            </div>
+            <strong class="num-val" id="statFaculties">-</strong>
+          </div>
+          <div class="rail-metric-row">
+            <div class="rail-metric-info">
+              <span>Total Prodi Sarjana</span>
+              <small class="rail-metric-sub">Seluruh UNAIR</small>
+            </div>
+            <strong class="num-val" id="statProdiUnair">-</strong>
+          </div>
+          <div class="rail-metric-row">
+            <div class="rail-metric-info">
+              <span>Prodi di FST</span>
+              <small class="rail-metric-sub">Fakultas Sains &amp; Teknologi</small>
+            </div>
+            <strong class="num-val" id="statProdiFst">-</strong>
+          </div>
+          <div class="rail-metric-row">
+            <div class="rail-metric-info">
+              <span>Dosen Wali Sistem Informasi</span>
+              <small class="rail-metric-sub">120 mahasiswa bimbingan</small>
+            </div>
+            <strong class="num-val" id="statAdvisorsSi">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-footnote">
+          <strong>Tugas Mata Kuliah Inovasi Sistem Informasi dan Teknologi</strong><br />
+          Universitas Airlangga
+        </p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar" id="topbar">
+        <nav class="tab-strip" id="tabStrip" aria-label="Menu utama"></nav>
+        <div class="topbar-controls">
+          <div class="period-wrap" id="periodWrap">
+            <span class="field-kicker muted-label">PERIODE</span>
+            <select id="periodSelect" class="tech-select topbar-select" aria-label="Pilih periode semester">
+              <option value="5">Awal semester 5</option>
+              <option value="4">Awal semester 4</option>
+              <option value="3">Awal semester 3</option>
+              <option value="2">Awal semester 2</option>
+            </select>
+          </div>
+          <button type="button" id="switchRoleBtn" class="btn-secondary hidden">
+            <span>GANTI PERAN</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-wrap" id="appRoot">
+        <div class="loading-box">
+          <span class="field-kicker">Memuat dashboard AADSS Universitas Airlangga...</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

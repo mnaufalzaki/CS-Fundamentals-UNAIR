@@ -1,7 +1,7 @@
 """Validasi data utama; tidak memperbaiki atau mengisi nol pada data rusak."""
 import json
 import math
-from academic import ROOT, RULES, load_data, load_faculty_data, max_credits, semester_summary
+from academic import ROOT, RULES, load_data, load_faculty_data, load_university_data, max_credits, semester_summary
 from risk import Snapshot, analyze, LEVELS
 
 
@@ -66,10 +66,27 @@ def validate_faculty(students_fst, summaries_fst, structure):
     return errors
 
 
+def validate_university(univ_df, univ_structure):
+    errors = []
+    req = {'periode', 'kampus', 'kode_fakultas', 'fakultas', 'prodi', 'jumlah_dosen_wali',
+           'mahasiswa', 'tanpa_peringatan', 'perhatian', 'prioritas', 'mahasiswa_evaluasi'}
+    if req - set(univ_df.columns):
+        return [f'Kolom universitas_unair tidak lengkap: {sorted(req - set(univ_df.columns))}']
+    if set(univ_df.kampus) != {'Kampus A', 'Kampus B', 'Kampus C'}:
+        errors.append('Data universitas harus mencakup Kampus A, Kampus B, dan Kampus C.')
+    if univ_df.kode_fakultas.nunique() != 14:
+        errors.append(f'Jumlah fakultas S1 UNAIR harus 14, ditemukan {univ_df.kode_fakultas.nunique()}.')
+    if univ_df.prodi.nunique() != 40:
+        errors.append(f'Jumlah prodi S1 UNAIR harus 40, ditemukan {univ_df.prodi.nunique()}.')
+    if (univ_df.tanpa_peringatan + univ_df.perhatian + univ_df.prioritas != univ_df.mahasiswa).any():
+        errors.append('Penjumlahan status risiko universitas tidak cocok dengan total mahasiswa.')
+    return errors
+
+
 def validate(students, grades, catalog, summaries):
     errors = []
     expected_columns = [
-        (students, {'nim', 'nama', 'angkatan', 'kurikulum', 'departemen', 'prodi', 'kps', 'dosen_wali', 'pertimbangan_dosen_wali'}, 'mahasiswa'),
+        (students, {'nim', 'nama', 'angkatan', 'kurikulum', 'departemen', 'prodi', 'kps', 'dosen_wali', 'pertimbangan_dosen_wali', 'catatan_perwalian', 'status_bimbingan'}, 'mahasiswa'),
         (grades, {'nim', 'kode', 'semester', 'nilai', 'berlaku_akhir_semester_4'}, 'nilai'),
         (catalog, {'kode', 'sks', 'semester_anjuran'}, 'katalog'),
         (summaries, {'nim', 'semester', 'ips', 'ipk', 'sks_diambil', 'sks_lulus', 'sks_baru_lulus', 'sks_d'}, 'ringkasan'),
@@ -85,13 +102,14 @@ def validate(students, grades, catalog, summaries):
         if not condition:
             errors.append(message)
 
-    check(len(students) == 30, 'Dataset harus berisi 30 mahasiswa.')
+    check(len(students) == 120, 'Dataset S1 SI harus berisi 120 mahasiswa (15 dosen x 8 mahasiswa).')
     check(students.nim.is_unique, 'NIM mahasiswa duplikat.')
-    check(set(students.nim) == {f'18724{i:03d}' for i in range(1, 31)}, 'Rentang NIM contoh tidak lengkap.')
+    check(set(students.nim) == {f'18724{i:03d}' for i in range(1, 121)}, 'Rentang NIM contoh tidak lengkap.')
     check(students.nama.notna().all(), 'Nama mahasiswa kosong.')
     check(students.dosen_wali.notna().all() and (students.dosen_wali.str.strip() != '').all(), 'Dosen wali kosong.')
-    check(students.dosen_wali.nunique() >= 2, 'Program studi harus mencakup beberapa dosen wali.')
-    check(students.nim.str.match(r'^18724(?:00[1-9]|0[12][0-9]|030)$').all(), 'NIM contoh harus berurutan 18724001–18724030.')
+    check(students.dosen_wali.nunique() == 15, 'Program studi S1 SI harus mencakup 15 dosen tetap asli UNAIR.')
+    check(students.catatan_perwalian.notna().all() and (students.catatan_perwalian.str.strip() != '').all(), 'Catatan perwalian mahasiswa tidak boleh kosong.')
+    check(students.nim.str.match(r'^18724(?:0[0-9]{2}|1[01][0-9]|120)$').all(), 'NIM contoh harus berurutan 18724001-18724120.')
     check((students.angkatan == 2024).all() and (students.kurikulum == 2021).all(), 'Angkatan/kurikulum tidak sesuai.')
     check(catalog.kode.is_unique, 'Kode katalog duplikat.')
     check(catalog.sks.notna().all() and (catalog.sks > 0).all() and (catalog.sks % 1 == 0).all(), 'SKS katalog tidak valid.')
@@ -105,7 +123,7 @@ def validate(students, grades, catalog, summaries):
     check(not summaries.duplicated(['nim', 'semester']).any(), 'Ringkasan semester duplikat.')
     check(set(summaries.nim) == set(students.nim), 'NIM ringkasan tidak cocok dengan mahasiswa.')
     check(summaries.semester.isin([1, 2, 3, 4]).all(), 'Semester ringkasan harus 1–4.')
-    check(len(summaries) == 120, 'Harus ada empat ringkasan per mahasiswa.')
+    check(len(summaries) == len(students) * 4, 'Harus ada empat ringkasan per mahasiswa.')
     expected = ~grades.duplicated(['nim', 'kode'], keep='last')
     check((grades.berlaku_akhir_semester_4.astype(str).str.lower().to_numpy() == expected.astype(str).str.lower().to_numpy()).all(), 'Penanda nilai akhir tidak konsisten.')
     if errors:
@@ -133,6 +151,8 @@ def validate(students, grades, catalog, summaries):
 
     students_fst, summaries_fst, structure = load_faculty_data()
     errors.extend(validate_faculty(students_fst, summaries_fst, structure))
+    univ_df, univ_structure = load_university_data()
+    errors.extend(validate_university(univ_df, univ_structure))
     return errors
 
 

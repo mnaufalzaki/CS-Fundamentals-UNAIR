@@ -75,10 +75,11 @@ A Streamlit dashboard that predicts next-month credit card default risk.
 
 ### 3. [`Academic Advising Decision Support System (AADSS)`](./Academic%20Advising%20Decision%20Support%20System%20%28AADSS%29)
 
-A rule-based decision support tool for academic advisors (*Dosen Wali*) in the Information Systems program at UNAIR.
+A full-stack, rule-based **Academic Advising Decision Support System** for Universitas Airlangga, deployed live at **[aadss.naufalzaki.tech](https://aadss.naufalzaki.tech)** with an accompanying [Interactive Figma Prototype](https://www.figma.com/design/jHGv2LRKoFVZBfwCsV7eAC).
 
-- Semester-by-semester progress monitoring and **KRS credit ceiling** calculation.
-- Early-warning risk detection with an interactive Plotly dashboard.
+- **Architecture & Cloud Stack:** Python **FastAPI** ASGI backend deployed on **Vercel Fluid Compute**, paired with **Upstash Redis** cloud persistence (with automatic local JSON fallback for offline execution).
+- **Multi-Tier Scope:** 5 role-based views covering *Mahasiswa*, *Dosen Wali* (15 permanent Information Systems lecturers, 120 students), *Koordinator Program Studi*, *Akademik Fakultas* (8 FST undergraduate programs, 312 students), and anonymized *Akademik Universitas* (14 faculties, 40 undergraduate programs across Campus A, B, and C, 4,902 students).
+- **Rule Engine & Advising Workflows:** Deterministic credit ceiling calculation, Evaluation I/II/III early warning detection, graduation projection, interactive comparison charts, privacy-scoped advising notes, and 40 automated tests.
 - A standalone **Individual Check** calculator that works without any dataset.
 - Covered by unit tests and runs on **synthetic** student data only.
 

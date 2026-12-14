@@ -1,0 +1,161 @@
+periode,kampus,kode_fakultas,fakultas,prodi,jumlah_dosen_wali,mahasiswa,tanpa_peringatan,perhatian,prioritas,mahasiswa_evaluasi
+2,Kampus A,FK,Fakultas Kedokteran,S1 Kedokteran,24,240,183,57,0,0
+3,Kampus A,FK,Fakultas Kedokteran,S1 Kedokteran,24,240,173,67,0,0
+4,Kampus A,FK,Fakultas Kedokteran,S1 Kedokteran,24,240,159,75,6,6
+5,Kampus A,FK,Fakultas Kedokteran,S1 Kedokteran,24,240,138,79,23,23
+2,Kampus A,FK,Fakultas Kedokteran,S1 Kebidanan,10,75,57,18,0,0
+3,Kampus A,FK,Fakultas Kedokteran,S1 Kebidanan,10,75,54,21,0,0
+4,Kampus A,FK,Fakultas Kedokteran,S1 Kebidanan,10,75,51,24,0,0
+5,Kampus A,FK,Fakultas Kedokteran,S1 Kebidanan,10,75,50,25,0,0
+2,Kampus A,FKG,Fakultas Kedokteran Gigi,S1 Kedokteran Gigi,18,165,127,38,0,0
+3,Kampus A,FKG,Fakultas Kedokteran Gigi,S1 Kedokteran Gigi,18,165,120,45,0,0
+4,Kampus A,FKG,Fakultas Kedokteran Gigi,S1 Kedokteran Gigi,18,165,111,50,4,4
+5,Kampus A,FKG,Fakultas Kedokteran Gigi,S1 Kedokteran Gigi,18,165,95,53,17,17
+2,Kampus B,FH,Fakultas Hukum,S1 Ilmu Hukum,26,280,222,58,0,0
+3,Kampus B,FH,Fakultas Hukum,S1 Ilmu Hukum,26,280,212,68,0,0
+4,Kampus B,FH,Fakultas Hukum,S1 Ilmu Hukum,26,280,201,75,4,4
+5,Kampus B,FH,Fakultas Hukum,S1 Ilmu Hukum,26,280,183,80,17,17
+2,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Akuntansi,20,220,174,46,0,0
+3,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Akuntansi,20,220,166,54,0,0
+4,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Akuntansi,20,220,154,60,6,6
+5,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Akuntansi,20,220,134,63,23,23
+2,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Manajemen,22,240,168,72,0,0
+3,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Manajemen,22,240,155,85,0,0
+4,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Manajemen,22,240,140,94,6,6
+5,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Manajemen,22,240,115,100,25,25
+2,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Pembangunan,14,140,104,36,0,0
+3,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Pembangunan,14,140,98,42,0,0
+4,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Pembangunan,14,140,89,47,4,4
+5,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Pembangunan,14,140,73,50,17,17
+2,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Islam,15,150,119,31,0,0
+3,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Islam,15,150,113,37,0,0
+4,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Islam,15,150,109,41,0,0
+5,Kampus B,FEB,Fakultas Ekonomi dan Bisnis,S1 Ekonomi Islam,15,150,107,43,0,0
+2,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Sosiologi,11,110,86,24,0,0
+3,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Sosiologi,11,110,82,28,0,0
+4,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Sosiologi,11,110,79,31,0,0
+5,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Sosiologi,11,110,77,33,0,0
+2,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Komunikasi,15,160,123,37,0,0
+3,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Komunikasi,15,160,116,44,0,0
+4,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Komunikasi,15,160,107,49,4,4
+5,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Komunikasi,15,160,90,52,18,18
+2,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Hubungan Internasional,14,145,107,38,0,0
+3,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Hubungan Internasional,14,145,100,45,0,0
+4,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Hubungan Internasional,14,145,91,49,5,5
+5,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Hubungan Internasional,14,145,73,52,20,20
+2,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Administrasi Publik,12,125,94,31,0,0
+3,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Administrasi Publik,12,125,89,36,0,0
+4,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Administrasi Publik,12,125,85,40,0,0
+5,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Administrasi Publik,12,125,82,43,0,0
+2,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Antropologi,10,90,71,19,0,0
+3,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Antropologi,10,90,67,23,0,0
+4,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Antropologi,10,90,65,25,0,0
+5,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Antropologi,10,90,63,27,0,0
+2,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Informasi dan Perpustakaan,11,105,80,25,0,0
+3,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Informasi dan Perpustakaan,11,105,75,30,0,0
+4,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Informasi dan Perpustakaan,11,105,69,33,3,3
+5,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Informasi dan Perpustakaan,11,105,59,35,11,11
+2,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Politik,12,115,91,24,0,0
+3,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Politik,12,115,87,28,0,0
+4,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Politik,12,115,80,31,4,4
+5,Kampus B,FISIP,Fakultas Ilmu Sosial dan Ilmu Politik,S1 Ilmu Politik,12,115,68,33,14,14
+2,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Ilmu Sejarah,9,80,63,17,0,0
+3,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Ilmu Sejarah,9,80,60,20,0,0
+4,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Ilmu Sejarah,9,80,58,22,0,0
+5,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Ilmu Sejarah,9,80,57,23,0,0
+2,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Studi Kejepangan,10,95,74,21,0,0
+3,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Studi Kejepangan,10,95,70,25,0,0
+4,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Studi Kejepangan,10,95,66,28,1,1
+5,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Studi Kejepangan,10,95,59,30,6,6
+2,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Indonesia,11,105,79,26,0,0
+3,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Indonesia,11,105,74,31,0,0
+4,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Indonesia,11,105,71,34,0,0
+5,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Indonesia,11,105,69,36,0,0
+2,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Inggris,14,135,98,37,0,0
+3,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Inggris,14,135,92,43,0,0
+4,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Inggris,14,135,84,48,3,3
+5,Kampus B,FIB,Fakultas Ilmu Budaya,S1 Bahasa dan Sastra Inggris,14,135,71,51,13,13
+2,Kampus B,FPsi,Fakultas Psikologi,S1 Psikologi,20,210,151,59,0,0
+3,Kampus B,FPsi,Fakultas Psikologi,S1 Psikologi,20,210,141,69,0,0
+4,Kampus B,FPsi,Fakultas Psikologi,S1 Psikologi,20,210,126,77,7,7
+5,Kampus B,FPsi,Fakultas Psikologi,S1 Psikologi,20,210,99,82,29,29
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Sistem Informasi,15,120,69,51,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Sistem Informasi,15,120,54,66,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Sistem Informasi,15,120,54,66,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Sistem Informasi,15,120,39,60,21,21
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Matematika,3,27,17,10,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Matematika,3,27,14,13,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Matematika,3,27,14,13,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Matematika,3,27,11,12,4,4
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Statistika,3,30,24,6,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Statistika,3,30,20,10,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Statistika,3,30,20,10,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Statistika,3,30,16,14,0,0
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Fisika,3,24,16,8,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Fisika,3,24,12,12,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Fisika,3,24,12,12,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Fisika,3,24,9,11,4,4
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Biomedis,3,27,21,6,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Biomedis,3,27,18,9,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Biomedis,3,27,18,9,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Biomedis,3,27,15,12,0,0
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Kimia,3,27,17,10,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Kimia,3,27,14,13,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Kimia,3,27,14,13,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Kimia,3,27,11,12,4,4
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Biologi,3,30,24,6,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Biologi,3,30,20,10,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Biologi,3,30,20,10,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Biologi,3,30,16,14,0,0
+2,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Lingkungan,3,27,17,10,0,0
+3,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Lingkungan,3,27,14,13,0,0
+4,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Lingkungan,3,27,14,13,0,0
+5,Kampus C,FST,Fakultas Sains dan Teknologi,S1 Teknik Lingkungan,3,27,11,11,5,5
+2,Kampus C,FF,Fakultas Farmasi,S1 Farmasi,20,210,158,52,0,0
+3,Kampus C,FF,Fakultas Farmasi,S1 Farmasi,20,210,149,61,0,0
+4,Kampus C,FF,Fakultas Farmasi,S1 Farmasi,20,210,137,67,6,6
+5,Kampus C,FF,Fakultas Farmasi,S1 Farmasi,20,210,115,72,23,23
+2,Kampus C,FKH,Fakultas Kedokteran Hewan,S1 Kedokteran Hewan,18,185,129,56,0,0
+3,Kampus C,FKH,Fakultas Kedokteran Hewan,S1 Kedokteran Hewan,18,185,119,66,0,0
+4,Kampus C,FKH,Fakultas Kedokteran Hewan,S1 Kedokteran Hewan,18,185,109,73,3,3
+5,Kampus C,FKH,Fakultas Kedokteran Hewan,S1 Kedokteran Hewan,18,185,97,77,11,11
+2,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Kesehatan Masyarakat,19,200,144,56,0,0
+3,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Kesehatan Masyarakat,19,200,134,66,0,0
+4,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Kesehatan Masyarakat,19,200,122,73,5,5
+5,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Kesehatan Masyarakat,19,200,104,77,19,19
+2,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Gizi,11,110,86,24,0,0
+3,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Gizi,11,110,82,28,0,0
+4,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Gizi,11,110,79,31,0,0
+5,Kampus C,FKM,Fakultas Kesehatan Masyarakat,S1 Gizi,11,110,77,33,0,0
+2,Kampus C,FKp,Fakultas Keperawatan,S1 Keperawatan,17,180,131,49,0,0
+3,Kampus C,FKp,Fakultas Keperawatan,S1 Keperawatan,17,180,123,57,0,0
+4,Kampus C,FKp,Fakultas Keperawatan,S1 Keperawatan,17,180,111,64,5,5
+5,Kampus C,FKp,Fakultas Keperawatan,S1 Keperawatan,17,180,93,68,19,19
+2,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Akuakultur,12,115,82,33,0,0
+3,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Akuakultur,12,115,76,39,0,0
+4,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Akuakultur,12,115,70,43,2,2
+5,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Akuakultur,12,115,59,46,10,10
+2,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Teknologi Hasil Perikanan,11,105,79,26,0,0
+3,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Teknologi Hasil Perikanan,11,105,74,31,0,0
+4,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Teknologi Hasil Perikanan,11,105,71,34,0,0
+5,Kampus C,FPK,Fakultas Perikanan dan Kelautan,S1 Teknologi Hasil Perikanan,11,105,69,36,0,0
+2,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknologi Sains Data,12,120,93,27,0,0
+3,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknologi Sains Data,12,120,88,32,0,0
+4,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknologi Sains Data,12,120,82,35,3,3
+5,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknologi Sains Data,12,120,69,38,13,13
+2,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Rekayasa Nanoteknologi,9,80,56,24,0,0
+3,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Rekayasa Nanoteknologi,9,80,52,28,0,0
+4,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Rekayasa Nanoteknologi,9,80,49,31,0,0
+5,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Rekayasa Nanoteknologi,9,80,47,33,0,0
+2,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Robotika dan Kecerdasan Buatan,10,95,75,20,0,0
+3,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Robotika dan Kecerdasan Buatan,10,95,72,23,0,0
+4,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Robotika dan Kecerdasan Buatan,10,95,67,25,3,3
+5,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Robotika dan Kecerdasan Buatan,10,95,58,27,10,10
+2,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Industri,11,110,87,23,0,0
+3,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Industri,11,110,83,27,0,0
+4,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Industri,11,110,77,29,4,4
+5,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Industri,11,110,64,31,15,15
+2,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Elektro,10,95,70,25,0,0
+3,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Elektro,10,95,65,30,0,0
+4,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Elektro,10,95,60,33,2,2
+5,Kampus C,FTMM,Fakultas Teknologi Maju dan Multidisiplin,S1 Teknik Elektro,10,95,53,35,7,7

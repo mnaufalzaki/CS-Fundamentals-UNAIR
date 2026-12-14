@@ -196,7 +196,7 @@ with st.sidebar:
     role = st.selectbox('Peran pengguna', list(ROLES), index=None, placeholder='Pilih peran', key='peran', on_change=reset_menu_for_role)
     st.caption('Simulasi tanpa login: membatasi tampilan sesuai jenjang peran di AADSS.')
     st.divider()
-    st.caption(f'Monitoring berjenjang AADSS UNAIR · {len(students_fst)} mahasiswa sintetis lintas 8 Prodi S1 (24 dosen wali) · Prodi Prioritas naik ke tingkat Universitas.')
+    st.caption(f'Monitoring berjenjang AADSS UNAIR · {len(students_fst)} mahasiswa sintetis lintas 8 Prodi S1 ({sum(len(p["dosen_wali"]) for p in fst_structure["prodi_s1"])} dosen wali) · Prodi Prioritas naik ke tingkat Universitas.')
 
 
 def hero(title, subtitle, eyebrow='Academic Advising Decision Support System · Universitas Airlangga'):
@@ -777,7 +777,7 @@ elif page == PAGE_FAKULTAS:
     st.warning('Status ini berasal dari ringkasan KHS simulasi. Keputusan evaluasi resmi memerlukan transkrip dari Sub Bagian Akademik, '
                'catatan cuti, dan pertimbangan dosen wali.')
     st.subheader('Integritas data')
-    st.success(f'Validasi dataset: LULUS · 8 Prodi S1 FST · {len(students_fst)} mahasiswa · 24 dosen wali · {len(summaries_fst)} ringkasan semester.')
+    st.success(f'Validasi dataset: LULUS · 8 Prodi S1 FST · {len(students_fst)} mahasiswa · {sum(len(p["dosen_wali"]) for p in fst_structure["prodi_s1"])} dosen wali · {len(summaries_fst)} ringkasan semester.')
     notes()
 
 elif page == PAGE_UNIV:
@@ -1025,11 +1025,11 @@ else:
     st.code('laju = min(SKS lulus kumulatif / semester selesai, batas SKS dari IPS)\nsisa = max(0, 144 - SKS lulus kumulatif)\nestimasi = semester selesai + ceil(sisa / laju)', language='text', wrap_lines=True)
     st.write('Laju nol atau belum ada semester selesai: estimasi belum tersedia. Jika target SKS tercapai, tampilkan semester selesai; syarat kelulusan lain tetap belum diverifikasi. Kategori risiko adalah hasil aturan, bukan probabilitas kegagalan.')
     st.subheader('Asal dan asumsi dataset')
-    st.write(f'{len(students_fst)} mahasiswa sintetis angkatan 2024 lintas 8 Program Studi S1 FST (24 dosen wali, {len(summaries_fst)} ringkasan semester 1-4), termasuk 30 mahasiswa S1 Sistem Informasi dengan riwayat 998 pengambilan mata kuliah kurikulum 2021. IPS/IPK dihitung dari bobot nilai dan SKS, dibulatkan dua desimal. Nilai D lulus; E tidak disimulasikan.')
+    st.write(f'{len(students_fst)} mahasiswa sintetis angkatan 2024 lintas 8 Program Studi S1 FST ({sum(len(p["dosen_wali"]) for p in fst_structure["prodi_s1"])} dosen wali, {len(summaries_fst)} ringkasan semester 1-4), termasuk {len(students)} mahasiswa S1 Sistem Informasi ({len(SI_ADVISORS)} dosen tetap) dengan riwayat {len(grades)} pengambilan mata kuliah kurikulum 2021. IPS/IPK dihitung dari bobot nilai dan SKS, dibulatkan dua desimal. Nilai D lulus; E tidak disimulasikan.')
     st.write('Nilai pengambilan terbaru digunakan dalam transkrip simulasi. IPS tiap semester tetap menggunakan seluruh pengambilan pada semester tersebut; IPK dan SKS kumulatif menggunakan mata kuliah unik yang berlaku pada periode itu. Prasyarat rinci, kelas yang tersedia, jadwal, dan approval tidak disimulasikan.')
     st.markdown('[Kurikulum dan handbook 2021 - situs prodi](https://si.fst.unair.ac.id/syllabus/)')
     st.caption(RULES['sumber']['versi'])
-    st.success(f'Validasi dataset: LULUS · 8 Prodi S1 FST ({len(students_fst)} mahasiswa · {len(summaries_fst)} ringkasan) · Detail SI (30 mahasiswa · 120 ringkasan · 998 nilai).')
+    st.success(f'Validasi dataset: LULUS · 8 Prodi S1 FST ({len(students_fst)} mahasiswa · {len(summaries_fst)} ringkasan) · Detail SI ({len(students)} mahasiswa · {len(students) * 4} ringkasan · {len(grades)} nilai).')
     # Berkas berisi nama/NIM/nilai per mahasiswa hanya untuk peran yang memang melihat data individu.
     files = ['mahasiswa.csv', 'nilai.csv', 'ringkasan_semester.csv', 'mahasiswa_fst.csv', 'ringkasan_fst.csv'] if role in IDENTIFIED_DATA_ROLES else []
     for filename in files + ['kurikulum_2021.csv']:

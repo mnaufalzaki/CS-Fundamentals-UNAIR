@@ -42,29 +42,29 @@ class AppTestCase(unittest.TestCase):
         self.assertEqual(control(app, 'menu').value, 'Studi Saya')
 
     def test_dashboard_and_periods(self):
-        # Dosen wali berfokus pada mahasiswa walinya sendiri (10 mahasiswa per dosen wali di S1 Sistem Informasi).
+        # Dosen wali berfokus pada mahasiswa walinya sendiri (8 mahasiswa per dosen wali di S1 Sistem Informasi).
         self.assertFalse(self.app.exception)
-        self.assertEqual([m.value for m in self.app.metric], ['10', '3', '5', '2'])
+        self.assertEqual([m.value for m in self.app.metric], ['8', '2', '4', '2'])
         self.app.text_input(key='student_search').set_value('18724001').run()
         self.assertEqual(len(self.app.dataframe[0].value), 1)
         self.assertEqual(self.app.dataframe[0].value.iloc[0]['Nama'], 'Naufal Pratama')
         self.app.text_input(key='student_search').set_value('').run()
         # Mengganti dosen wali aktif mengganti daftar mahasiswa wali yang ditampilkan.
-        self.app.selectbox(key='dosen_wali_aktif').set_value('Dr. Ratna Sari, S.Si., M.T.').run()
+        self.app.selectbox(key='dosen_wali_aktif').set_value('Drs. Eto Wuryanto, DEA.').run()
         self.assertFalse(self.app.exception)
-        self.assertEqual([m.value for m in self.app.metric], ['10', '3', '4', '3'])
-        self.assertTrue(set(self.app.dataframe[0].value['NIM']).issubset({f'18724{i:03d}' for i in range(11, 21)}))
-        self.app.selectbox(key='dosen_wali_aktif').set_value('Dr. Hendra Kusuma, S.Kom., M.Kom.').run()
+        self.assertEqual([m.value for m in self.app.metric], ['8', '3', '4', '1'])
+        self.assertTrue(set(self.app.dataframe[0].value['NIM']).issubset({f'18724{i:03d}' for i in range(9, 17)}))
+        self.app.selectbox(key='dosen_wali_aktif').set_value('Dr. Eva Hariyanti, S.Si., M.T.').run()
         for semester in [2, 3, 4, 5]:
             self.app.selectbox(key='periode').set_value(semester).run()
             self.assertFalse(self.app.exception)
-            self.assertEqual(len(self.app.dataframe[0].value), 10)
+            self.assertEqual(len(self.app.dataframe[0].value), 8)
 
     def test_perwalian_and_invalid_krs(self):
         control(self.app, 'menu').set_value('Perwalian Mahasiswa').run()
         self.assertFalse(self.app.exception)
-        # Dosen wali hanya melihat 10 mahasiswa bimbingannya di dropdown perwalian.
-        self.assertEqual(len(self.app.selectbox(key='selected_student').options), 10)
+        # Dosen wali hanya melihat 8 mahasiswa bimbingannya di dropdown perwalian.
+        self.assertEqual(len(self.app.selectbox(key='selected_student').options), 8)
         self.assertEqual(self.app.metric[2].value, '80')
         self.app.number_input(key='krs_18724001_5').set_value(25).run()
         self.assertFalse(self.app.exception)
@@ -110,7 +110,7 @@ class AppTestCase(unittest.TestCase):
         button(self.app, 'Tampilkan semua').click().run()
         self.assertEqual(control(self.app, 'risk_filter').value, 'Semua')
         self.assertEqual(self.app.text_input(key='student_search').value, '')
-        self.assertEqual(len(self.app.dataframe[0].value), 10)
+        self.assertEqual(len(self.app.dataframe[0].value), 8)
 
     def test_search_resets_page(self):
         self.set_role('Koordinator Program Studi')
@@ -143,19 +143,19 @@ class AppTestCase(unittest.TestCase):
 
     def test_coordinator_follow_up(self):
         self.set_role('Koordinator Program Studi')
-        self.assertEqual([m.value for m in self.app.metric], ['30', '8', '15', '7'])
+        self.assertEqual([m.value for m in self.app.metric], ['120', '39', '60', '21'])
         # Tabel 0: Daftar mahasiswa prodi (struktur sama dengan dosen wali, dilengkapi kolom Dosen Wali)
         roster = self.app.dataframe[0].value
         self.assertEqual(len(roster), 10)
         self.assertIn('Dosen Wali', roster.columns)
-        # Tabel 1: Distribusi status per dosen wali (3 dosen wali, masing-masing punya Tanpa peringatan, Perhatian, Prioritas)
+        # Tabel 1: Distribusi status per dosen wali (15 dosen wali asli S1 SI)
         advisor_dist = self.app.dataframe[1].value
-        self.assertEqual(len(advisor_dist), 3)
+        self.assertEqual(len(advisor_dist), 15)
         for col in ['Tanpa peringatan', 'Perhatian', 'Prioritas']:
             self.assertTrue((advisor_dist[col] > 0).all())
-        # Tabel 2: Daftar tindak lanjut (22 mahasiswa dengan peringatan)
+        # Tabel 2: Daftar tindak lanjut (81 mahasiswa dengan peringatan)
         follow = self.app.dataframe[2].value
-        self.assertEqual(len(follow), 22)
+        self.assertEqual(len(follow), 81)
         self.assertNotIn('Tanpa peringatan', set(follow.Status))
         self.assertIn('Peringatan', follow.columns)
         self.assertIn('Dosen Wali', follow.columns)
@@ -164,22 +164,21 @@ class AppTestCase(unittest.TestCase):
     def test_faculty_evaluation_list(self):
         self.set_role('Akademik Fakultas')
         # Cakupan seluruh 8 Program Studi S1 di FST UNAIR (5 prodi dengan Prioritas + 3 prodi tanpa Prioritas)
-        # 4 metrik status + 4 metrik evaluasi
-        self.assertEqual([m.value for m in self.app.metric], ['222', '97', '101', '24', '24', '0', '0', '16'])
+        self.assertEqual([m.value for m in self.app.metric], ['312', '128', '146', '38', '38', '0', '0', '24'])
         roster = self.app.dataframe[0].value
         self.assertEqual(len(roster), 10)
         self.assertIn('Program studi', roster.columns)
         self.assertIn('Dosen Wali', roster.columns)
         prodi_table = self.app.dataframe[1].value
         self.assertEqual(len(prodi_table), 8)
-        self.assertEqual(int(prodi_table['Mahasiswa'].sum()), 222)
+        self.assertEqual(int(prodi_table['Mahasiswa'].sum()), 312)
         self.assertEqual(int((prodi_table['Prioritas'] > 0).sum()), 5)
         self.assertEqual(int((prodi_table['Prioritas'] == 0).sum()), 3)
         # Filter ke S1 Sistem Informasi
         self.app.selectbox(key='fakultas_prodi').set_value('S1 Sistem Informasi').run()
         self.assertFalse(self.app.exception)
-        self.assertEqual([m.value for m in self.app.metric], ['30', '8', '15', '7', '7', '0', '0', '4'])
-        self.assertEqual(len(self.app.dataframe[2].value), 11)
+        self.assertEqual([m.value for m in self.app.metric], ['120', '39', '60', '21', '21', '0', '0', '12'])
+        self.assertEqual(len(self.app.dataframe[2].value), 33)
         self.app.selectbox(key='periode').set_value(2).run()
         self.assertFalse(self.app.exception)
         self.assertEqual(self.app.metric[4].value, '0')
@@ -187,7 +186,7 @@ class AppTestCase(unittest.TestCase):
     def test_university_recap_has_no_identity(self):
         self.set_role('Akademik Universitas')
         # Hanya 5 prodi FST yang memiliki kasus Prioritas yang masuk ke Akademik Universitas
-        self.assertEqual([m.value for m in self.app.metric], ['135', '50', '61', '24'])
+        self.assertEqual([m.value for m in self.app.metric], ['225', '81', '106', '38'])
         prodi_recap = self.app.dataframe[0].value
         recap = self.app.dataframe[1].value
         self.assertEqual(len(prodi_recap), 5)
@@ -195,7 +194,7 @@ class AppTestCase(unittest.TestCase):
         self.assertEqual(list(recap['Awal semester']), [2, 3, 4, 5])
         self.assertFalse({'NIM', 'Nama'} & set(recap.columns))
         self.assertFalse({'NIM', 'Nama'} & set(prodi_recap.columns))
-        self.assertEqual(int(recap.loc[recap['Awal semester'] == 5, 'Prioritas'].iloc[0]), 24)
+        self.assertEqual(int(recap.loc[recap['Awal semester'] == 5, 'Prioritas'].iloc[0]), 38)
 
     def test_student_sees_only_own_data(self):
         self.set_role('Mahasiswa')
@@ -239,7 +238,7 @@ class AppTestCase(unittest.TestCase):
         nav.set_value(None).run()  # mengklik pilihan aktif tidak boleh mengosongkan halaman
         self.assertFalse(self.app.exception)
         self.assertEqual(control(self.app, 'menu').value, 'Dashboard Angkatan 2024')
-        self.assertEqual(self.app.metric[0].value, '10')
+        self.assertEqual(self.app.metric[0].value, '8')
         button(self.app, 'Ganti peran').click().run()
         self.assertFalse(self.app.exception)
         self.assertIsNone(self.app.selectbox(key='peran').value)

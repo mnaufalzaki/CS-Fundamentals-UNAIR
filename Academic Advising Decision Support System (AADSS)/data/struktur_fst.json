@@ -76,13 +76,25 @@
       "prodi": "S1 Sistem Informasi",
       "departemen": "Departemen Matematika",
       "prefix_nim": "18724",
-      "kps": "Dr. Bambang Setiawan, S.Kom., M.Kom.",
+      "kps": "Dr. Eva Hariyanti, S.Si., M.T.",
       "dosen_wali": [
-        "Dr. Hendra Kusuma, S.Kom., M.Kom.",
-        "Dr. Ratna Sari, S.Si., M.T.",
-        "Arif Wibowo, S.Kom., M.Sc."
+        "Dr. Eva Hariyanti, S.Si., M.T.",
+        "Drs. Eto Wuryanto, DEA.",
+        "Dr. Ir. Dyah Herawatie, M.Si.",
+        "Dr. Indah Werdiningsih, S.Si., M.Kom.",
+        "Badrus Zaman, S.Kom., M.Cs.",
+        "Taufik, S.T., M.Kom.",
+        "Ira Puspitasari, S.T., M.T., Ph.D.",
+        "Barry Nuqoba, S.Si., M.Kom., Ph.D.",
+        "Dr. Rimuljo Hendradi, S.Si., M.Si.",
+        "Endah Purwanti, S.Si., M.Kom.",
+        "Dr. Indra Kharisma Raharjana, S.Kom., M.T.",
+        "Faried Effendy, S.Si., M.Kom.",
+        "Purbandini, S.Si., M.Kom.",
+        "Army Justitia, S.Kom., M.Kom., Ph.D.",
+        "Nania Nuzulita, S.Kom., M.Kom."
       ],
-      "jumlah_mahasiswa": 30,
+      "jumlah_mahasiswa": 120,
       "ada_prioritas": true
     },
     {
@@ -185,70 +197,5 @@
   ],
   "prodi_s3": [
     "S3 MIPA"
-  ],
-  "prodi_prioritas_unair_lain": [
-    {
-      "fakultas": "FTMM",
-      "nama_fakultas": "Fakultas Teknologi Maju dan Multidisiplin",
-      "departemen": "Departemen Teknik",
-      "prodi": "S1 Sains Data",
-      "prefix_nim": "16224",
-      "kps": "Dr. Hendri Susilo, S.Si., M.Kom.",
-      "jumlah_mahasiswa": 30
-    },
-    {
-      "fakultas": "FTMM",
-      "nama_fakultas": "Fakultas Teknologi Maju dan Multidisiplin",
-      "departemen": "Departemen Teknik",
-      "prodi": "S1 Teknik Robotika dan Kecerdasan Buatan",
-      "prefix_nim": "16324",
-      "kps": "Dr. Yoga Pradana, S.T., M.T.",
-      "jumlah_mahasiswa": 27
-    },
-    {
-      "fakultas": "FEB",
-      "nama_fakultas": "Fakultas Ekonomi dan Bisnis",
-      "departemen": "Departemen Manajemen",
-      "prodi": "S1 Manajemen",
-      "prefix_nim": "14124",
-      "kps": "Dr. Rina Wijaya, S.E., M.M.",
-      "jumlah_mahasiswa": 36
-    },
-    {
-      "fakultas": "FEB",
-      "nama_fakultas": "Fakultas Ekonomi dan Bisnis",
-      "departemen": "Departemen Akuntansi",
-      "prodi": "S1 Akuntansi",
-      "prefix_nim": "14224",
-      "kps": "Dr. Budi Santoso, S.E., M.Si., Ak.",
-      "jumlah_mahasiswa": 33
-    },
-    {
-      "fakultas": "FK",
-      "nama_fakultas": "Fakultas Kedokteran",
-      "departemen": "Departemen Kedokteran",
-      "prodi": "S1 Kedokteran",
-      "prefix_nim": "11124",
-      "kps": "Dr. dr. Arief Hidayat, M.Kes.",
-      "jumlah_mahasiswa": 36
-    },
-    {
-      "fakultas": "FISIP",
-      "nama_fakultas": "Fakultas Ilmu Sosial dan Ilmu Politik",
-      "departemen": "Departemen Komunikasi",
-      "prodi": "S1 Ilmu Komunikasi",
-      "prefix_nim": "17124",
-      "kps": "Dr. Maya Lestari, S.Sos., M.Si.",
-      "jumlah_mahasiswa": 30
-    },
-    {
-      "fakultas": "FH",
-      "nama_fakultas": "Fakultas Hukum",
-      "departemen": "Departemen Ilmu Hukum",
-      "prodi": "S1 Ilmu Hukum",
-      "prefix_nim": "13124",
-      "kps": "Dr. Danu Prasetyo, S.H., M.H.",
-      "jumlah_mahasiswa": 33
-    }
   ]
 }

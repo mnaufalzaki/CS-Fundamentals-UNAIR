@@ -1,0 +1,351 @@
+{
+  "universitas": "Universitas Airlangga",
+  "kampus_list": [
+    {
+      "kampus": "Kampus A",
+      "lokasi": "Jl. Prof. Dr. Moestopo 47, Surabaya",
+      "fokus": "Ilmu Kedokteran & Kedokteran Gigi",
+      "fakultas": [
+        {
+          "kode": "FK",
+          "nama": "Fakultas Kedokteran",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Kedokteran",
+              "mahasiswa": 240,
+              "dosen_wali": 24,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Kebidanan",
+              "mahasiswa": 75,
+              "dosen_wali": 10,
+              "ada_prioritas": false
+            }
+          ]
+        },
+        {
+          "kode": "FKG",
+          "nama": "Fakultas Kedokteran Gigi",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Kedokteran Gigi",
+              "mahasiswa": 165,
+              "dosen_wali": 18,
+              "ada_prioritas": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kampus": "Kampus B",
+      "lokasi": "Jl. Airlangga 4-6 / Dharmawangsa, Surabaya",
+      "fokus": "Ilmu Hukum, Ekonomi, Sosial, Politik, Budaya & Psikologi",
+      "fakultas": [
+        {
+          "kode": "FH",
+          "nama": "Fakultas Hukum",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Ilmu Hukum",
+              "mahasiswa": 280,
+              "dosen_wali": 26,
+              "ada_prioritas": true
+            }
+          ]
+        },
+        {
+          "kode": "FEB",
+          "nama": "Fakultas Ekonomi dan Bisnis",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Akuntansi",
+              "mahasiswa": 220,
+              "dosen_wali": 20,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Manajemen",
+              "mahasiswa": 240,
+              "dosen_wali": 22,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Ekonomi Pembangunan",
+              "mahasiswa": 140,
+              "dosen_wali": 14,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Ekonomi Islam",
+              "mahasiswa": 150,
+              "dosen_wali": 15,
+              "ada_prioritas": false
+            }
+          ]
+        },
+        {
+          "kode": "FISIP",
+          "nama": "Fakultas Ilmu Sosial dan Ilmu Politik",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Sosiologi",
+              "mahasiswa": 110,
+              "dosen_wali": 11,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Ilmu Komunikasi",
+              "mahasiswa": 160,
+              "dosen_wali": 15,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Hubungan Internasional",
+              "mahasiswa": 145,
+              "dosen_wali": 14,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Administrasi Publik",
+              "mahasiswa": 125,
+              "dosen_wali": 12,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Antropologi",
+              "mahasiswa": 90,
+              "dosen_wali": 10,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Ilmu Informasi dan Perpustakaan",
+              "mahasiswa": 105,
+              "dosen_wali": 11,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Ilmu Politik",
+              "mahasiswa": 115,
+              "dosen_wali": 12,
+              "ada_prioritas": true
+            }
+          ]
+        },
+        {
+          "kode": "FIB",
+          "nama": "Fakultas Ilmu Budaya",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Ilmu Sejarah",
+              "mahasiswa": 80,
+              "dosen_wali": 9,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Studi Kejepangan",
+              "mahasiswa": 95,
+              "dosen_wali": 10,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Bahasa dan Sastra Indonesia",
+              "mahasiswa": 105,
+              "dosen_wali": 11,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Bahasa dan Sastra Inggris",
+              "mahasiswa": 135,
+              "dosen_wali": 14,
+              "ada_prioritas": true
+            }
+          ]
+        },
+        {
+          "kode": "FPsi",
+          "nama": "Fakultas Psikologi",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Psikologi",
+              "mahasiswa": 210,
+              "dosen_wali": 20,
+              "ada_prioritas": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kampus": "Kampus C",
+      "lokasi": "Mulyorejo / MERR, Surabaya Timur",
+      "fokus": "Sains, Teknologi, Multidisiplin & Kesehatan Murni",
+      "fakultas": [
+        {
+          "kode": "FST",
+          "nama": "Fakultas Sains dan Teknologi",
+          "sumber_sinkron": "mahasiswa_fst.csv",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Sistem Informasi",
+              "mahasiswa": 120,
+              "dosen_wali": 15,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Matematika",
+              "mahasiswa": 27,
+              "dosen_wali": 3,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Statistika",
+              "mahasiswa": 30,
+              "dosen_wali": 3,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Fisika",
+              "mahasiswa": 24,
+              "dosen_wali": 3,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Teknik Biomedis",
+              "mahasiswa": 27,
+              "dosen_wali": 3,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Kimia",
+              "mahasiswa": 27,
+              "dosen_wali": 3,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Biologi",
+              "mahasiswa": 30,
+              "dosen_wali": 3,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Teknik Lingkungan",
+              "mahasiswa": 27,
+              "dosen_wali": 3,
+              "ada_prioritas": true
+            }
+          ]
+        },
+        {
+          "kode": "FF",
+          "nama": "Fakultas Farmasi",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Farmasi",
+              "mahasiswa": 210,
+              "dosen_wali": 20,
+              "ada_prioritas": true
+            }
+          ]
+        },
+        {
+          "kode": "FKH",
+          "nama": "Fakultas Kedokteran Hewan",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Kedokteran Hewan",
+              "mahasiswa": 185,
+              "dosen_wali": 18,
+              "ada_prioritas": true
+            }
+          ]
+        },
+        {
+          "kode": "FKM",
+          "nama": "Fakultas Kesehatan Masyarakat",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Kesehatan Masyarakat",
+              "mahasiswa": 200,
+              "dosen_wali": 19,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Gizi",
+              "mahasiswa": 110,
+              "dosen_wali": 11,
+              "ada_prioritas": false
+            }
+          ]
+        },
+        {
+          "kode": "FKp",
+          "nama": "Fakultas Keperawatan",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Keperawatan",
+              "mahasiswa": 180,
+              "dosen_wali": 17,
+              "ada_prioritas": true
+            }
+          ]
+        },
+        {
+          "kode": "FPK",
+          "nama": "Fakultas Perikanan dan Kelautan",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Akuakultur",
+              "mahasiswa": 115,
+              "dosen_wali": 12,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Teknologi Hasil Perikanan",
+              "mahasiswa": 105,
+              "dosen_wali": 11,
+              "ada_prioritas": false
+            }
+          ]
+        },
+        {
+          "kode": "FTMM",
+          "nama": "Fakultas Teknologi Maju dan Multidisiplin",
+          "prodi_s1": [
+            {
+              "prodi": "S1 Teknologi Sains Data",
+              "mahasiswa": 120,
+              "dosen_wali": 12,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Rekayasa Nanoteknologi",
+              "mahasiswa": 80,
+              "dosen_wali": 9,
+              "ada_prioritas": false
+            },
+            {
+              "prodi": "S1 Teknik Robotika dan Kecerdasan Buatan",
+              "mahasiswa": 95,
+              "dosen_wali": 10,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Teknik Industri",
+              "mahasiswa": 110,
+              "dosen_wali": 11,
+              "ada_prioritas": true
+            },
+            {
+              "prodi": "S1 Teknik Elektro",
+              "mahasiswa": 95,
+              "dosen_wali": 10,
+              "ada_prioritas": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

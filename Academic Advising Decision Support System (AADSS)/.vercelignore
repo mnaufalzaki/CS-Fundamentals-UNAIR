@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+tests
+docs
+app.py
+generate_dummy.py
+run.sh
+run.bat
+run_web.sh
+.DS_Store

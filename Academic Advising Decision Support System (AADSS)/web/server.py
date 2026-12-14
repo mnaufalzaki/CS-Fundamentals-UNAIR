@@ -12,6 +12,7 @@ import json
 import math
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -246,6 +247,9 @@ def _clean_dict(d: dict[str, Any]) -> dict[str, Any]:
 
 UPSTASH_KEY = 'aadss:advising_notes:v1'
 TMP_NOTES_FILE = Path('/tmp/aadss_advising_notes.json')
+_NOTES_CACHE: dict[str, Any] | None = None
+_NOTES_CACHE_AT: float = 0.0
+_NOTES_CACHE_TTL: float = 15.0
 
 
 def _upstash_creds() -> tuple[str, str] | None:
@@ -275,17 +279,26 @@ def _upstash_cmd(args: list[str]) -> Any:
         return body.get('result')
 
 
-def _read_notes_store() -> dict[str, Any]:
+def _read_notes_store(force_refresh: bool = False) -> dict[str, Any]:
+    global _NOTES_CACHE, _NOTES_CACHE_AT
+    now = time.monotonic()
     if _upstash_creds():
+        if not force_refresh and _NOTES_CACHE is not None and (now - _NOTES_CACHE_AT) < _NOTES_CACHE_TTL:
+            return _NOTES_CACHE
         try:
             raw = _upstash_cmd(['GET', UPSTASH_KEY])
             if isinstance(raw, str) and raw:
-                return json.loads(raw)
-            if isinstance(raw, dict):
-                return raw
-            return {}
+                data = json.loads(raw)
+            elif isinstance(raw, dict):
+                data = raw
+            else:
+                data = {}
+            _NOTES_CACHE = data
+            _NOTES_CACHE_AT = now
+            return data
         except Exception:
-            pass
+            if _NOTES_CACHE is not None:
+                return _NOTES_CACHE
 
     for path in (NOTES_FILE, TMP_NOTES_FILE):
         if path.exists():
@@ -297,10 +310,13 @@ def _read_notes_store() -> dict[str, Any]:
 
 
 def _write_notes_store(payload: dict[str, Any]) -> None:
+    global _NOTES_CACHE, _NOTES_CACHE_AT
     serialized = json.dumps(payload, ensure_ascii=False, indent=2) + '\n'
     if _upstash_creds():
         try:
             _upstash_cmd(['SET', UPSTASH_KEY, serialized])
+            _NOTES_CACHE = payload
+            _NOTES_CACHE_AT = time.monotonic()
             return
         except Exception:
             pass
@@ -308,6 +324,8 @@ def _write_notes_store(payload: dict[str, Any]) -> None:
         NOTES_FILE.write_text(serialized, encoding='utf-8')
     except OSError:
         TMP_NOTES_FILE.write_text(serialized, encoding='utf-8')
+    _NOTES_CACHE = payload
+    _NOTES_CACHE_AT = time.monotonic()
 
 
 class DataStore:
@@ -326,6 +344,8 @@ class DataStore:
         self.univ_structure: dict[str, Any] = {}
         self.validation_ok: bool = False
         self.validation_errors: list[str] = []
+        self._cohort_base_cache: dict[int, list[dict[str, Any]]] = {}
+        self._faculty_base_cache: dict[int, list[dict[str, Any]]] = {}
         self.refresh()
 
     def _current_mtime(self) -> tuple[int, ...]:
@@ -348,6 +368,8 @@ class DataStore:
         errs.extend(validate_university(self.univ_df, self.univ_structure))
         self.validation_ok = len(errs) == 0
         self.validation_errors = errs
+        self._cohort_base_cache.clear()
+        self._faculty_base_cache.clear()
         self._mtime = mt
 
     @property
@@ -372,8 +394,15 @@ def _validate_period(period: int) -> int:
     return period
 
 
-def _student_note_overlay(nim: str, base_note: str, base_status: str, advisor: str) -> tuple[str, str, list[dict[str, str]]]:
-    notes_db = _read_notes_store()
+def _student_note_overlay(
+    nim: str,
+    base_note: str,
+    base_status: str,
+    advisor: str,
+    notes_db: dict[str, Any] | None = None,
+) -> tuple[str, str, list[dict[str, str]]]:
+    if notes_db is None:
+        notes_db = _read_notes_store()
     entry = notes_db.get(str(nim), {})
     history: list[dict[str, str]] = [
         {
@@ -391,12 +420,14 @@ def _student_note_overlay(nim: str, base_note: str, base_status: str, advisor: s
     return latest_text, status_bimbingan, history
 
 
-def _cohort_rows(period: int, advisor: str | None = None) -> list[dict[str, Any]]:
+def _build_base_cohort(period: int) -> list[dict[str, Any]]:
     store.refresh()
-    target = store.students if advisor in (None, '', 'Semua Dosen Wali') else store.students[store.students.dosen_wali == advisor]
+    cached = store._cohort_base_cache.get(period)
+    if cached is not None:
+        return cached
     sem_summaries = store.summaries[store.summaries.semester == period - 1].set_index('nim')
     rows: list[dict[str, Any]] = []
-    for student in target.itertuples():
+    for student in store.students.itertuples():
         summary = sem_summaries.loc[student.nim]
         ips = float(summary['ips'])
         ipk = float(summary['ipk'])
@@ -406,7 +437,6 @@ def _cohort_rows(period: int, advisor: str | None = None) -> list[dict[str, Any]
         result = analyze(Snapshot(period, ips, ipk, sks_lulus, sks_d, cap, student.nama, student.nim))
         base_note = getattr(student, 'catatan_perwalian', student.pertimbangan_dosen_wali)
         base_status = getattr(student, 'status_bimbingan', 'Belum Konsultasi')
-        latest_note, status_bimbingan, _ = _student_note_overlay(str(student.nim), base_note, base_status, student.dosen_wali)
         rows.append(_clean_dict({
             'nama': student.nama,
             'nim': str(student.nim),
@@ -414,8 +444,8 @@ def _cohort_rows(period: int, advisor: str | None = None) -> list[dict[str, Any]
             'departemen': student.departemen,
             'dosen_wali': student.dosen_wali,
             'pertimbangan_dosen_wali': student.pertimbangan_dosen_wali,
-            'catatan_perwalian': latest_note,
-            'status_bimbingan': status_bimbingan,
+            'catatan_perwalian': base_note,
+            'status_bimbingan': base_status,
             'skenario': getattr(student, 'skenario', ''),
             'ips': ips,
             'ipk': ipk,
@@ -430,53 +460,74 @@ def _cohort_rows(period: int, advisor: str | None = None) -> list[dict[str, Any]
             'kode_peringatan': [x['kode'] for x in result['peringatan']],
         }))
     rows.sort(key=lambda r: (-r['tingkat'], r['ipk'], r['nama']))
+    store._cohort_base_cache[period] = rows
     return rows
+
+
+def _cohort_rows(period: int, advisor: str | None = None, with_notes: bool = True) -> list[dict[str, Any]]:
+    base_rows = _build_base_cohort(period)
+    if advisor not in (None, '', 'Semua Dosen Wali'):
+        base_rows = [r for r in base_rows if r['dosen_wali'] == advisor]
+    if not with_notes:
+        return base_rows
+    notes_db = _read_notes_store()
+    if not notes_db:
+        return base_rows
+    out: list[dict[str, Any]] = []
+    for r in base_rows:
+        if r['nim'] in notes_db:
+            latest_note, status_bimbingan, _ = _student_note_overlay(
+                r['nim'], r['catatan_perwalian'], r['status_bimbingan'], r['dosen_wali'], notes_db=notes_db
+            )
+            r = {**r, 'catatan_perwalian': latest_note, 'status_bimbingan': status_bimbingan}
+        out.append(r)
+    return out
 
 
 def _faculty_rows(period: int, prodi: str | None = None) -> list[dict[str, Any]]:
     store.refresh()
-    target = (
-        store.students_fst
-        if prodi in (None, '', 'Semua Program Studi S1 FST (8 Prodi)')
-        else store.students_fst[store.students_fst.prodi == prodi]
-    )
-    sem_summaries = store.summaries_fst[store.summaries_fst.semester == period - 1].set_index('nim')
-    rows: list[dict[str, Any]] = []
-    for student in target.itertuples():
-        summary = sem_summaries.loc[student.nim]
-        ips = float(summary['ips'])
-        ipk = float(summary['ipk'])
-        sks_lulus = int(summary['sks_lulus'])
-        sks_d = int(summary['sks_d'])
-        cap = max_credits(ips)
-        result = analyze(Snapshot(period, ips, ipk, sks_lulus, sks_d, cap, student.nama, student.nim))
-        base_note = getattr(student, 'catatan_perwalian', student.pertimbangan_dosen_wali)
-        base_status = getattr(student, 'status_bimbingan', 'Belum Konsultasi')
-        latest_note, status_bimbingan, _ = _student_note_overlay(str(student.nim), base_note, base_status, student.dosen_wali)
-        rows.append(_clean_dict({
-            'departemen': student.departemen,
-            'prodi': student.prodi,
-            'kps': student.kps,
-            'dosen_wali': student.dosen_wali,
-            'nama': student.nama,
-            'nim': str(student.nim),
-            'ips': ips,
-            'ipk': ipk,
-            'sks_lulus': sks_lulus,
-            'sks_d': sks_d,
-            'batas_sks': result['batas_sks'],
-            'status': result['kategori'],
-            'status_singkat': SHORT_STATUS[result['kategori']],
-            'tingkat': result['tingkat'],
-            'estimasi_semester': result['estimasi_semester'],
-            'pertimbangan_dosen_wali': student.pertimbangan_dosen_wali,
-            'catatan_perwalian': latest_note,
-            'status_bimbingan': status_bimbingan,
-            'alasan': '; '.join(x['judul'] for x in result['peringatan']) or '-',
-            'kode_peringatan': [x['kode'] for x in result['peringatan']],
-        }))
-    rows.sort(key=lambda r: (-r['tingkat'], r['ipk'], r['nama']))
-    return rows
+    base_rows = store._faculty_base_cache.get(period)
+    if base_rows is None:
+        sem_summaries = store.summaries_fst[store.summaries_fst.semester == period - 1].set_index('nim')
+        rows: list[dict[str, Any]] = []
+        for student in store.students_fst.itertuples():
+            summary = sem_summaries.loc[student.nim]
+            ips = float(summary['ips'])
+            ipk = float(summary['ipk'])
+            sks_lulus = int(summary['sks_lulus'])
+            sks_d = int(summary['sks_d'])
+            cap = max_credits(ips)
+            result = analyze(Snapshot(period, ips, ipk, sks_lulus, sks_d, cap, student.nama, student.nim))
+            base_note = getattr(student, 'catatan_perwalian', student.pertimbangan_dosen_wali)
+            base_status = getattr(student, 'status_bimbingan', 'Belum Konsultasi')
+            rows.append(_clean_dict({
+                'departemen': student.departemen,
+                'prodi': student.prodi,
+                'kps': student.kps,
+                'dosen_wali': student.dosen_wali,
+                'nama': student.nama,
+                'nim': str(student.nim),
+                'ips': ips,
+                'ipk': ipk,
+                'sks_lulus': sks_lulus,
+                'sks_d': sks_d,
+                'batas_sks': result['batas_sks'],
+                'status': result['kategori'],
+                'status_singkat': SHORT_STATUS[result['kategori']],
+                'tingkat': result['tingkat'],
+                'estimasi_semester': result['estimasi_semester'],
+                'pertimbangan_dosen_wali': student.pertimbangan_dosen_wali,
+                'catatan_perwalian': base_note,
+                'status_bimbingan': base_status,
+                'alasan': '; '.join(x['judul'] for x in result['peringatan']) or '-',
+                'kode_peringatan': [x['kode'] for x in result['peringatan']],
+            }))
+        rows.sort(key=lambda r: (-r['tingkat'], r['ipk'], r['nama']))
+        store._faculty_base_cache[period] = rows
+        base_rows = rows
+    if prodi not in (None, '', 'Semua Program Studi S1 FST (8 Prodi)'):
+        return [r for r in base_rows if r['prodi'] == prodi]
+    return base_rows
 
 
 def _count_status(rows: list[dict[str, Any]]) -> dict[str, int]:
@@ -815,7 +866,7 @@ def save_student_note(nim: str, payload: AdvisingNotePayload) -> dict[str, Any]:
     if not note_text and not new_status:
         raise HTTPException(status_code=400, detail='Isi catatan perwalian atau pilih pembaruan status bimbingan.')
 
-    notes_db = _read_notes_store()
+    notes_db = _read_notes_store(force_refresh=True)
     entry = notes_db.get(nim, {'notes': [], 'status_bimbingan': getattr(student, 'status_bimbingan', 'Belum Konsultasi')})
     if note_text:
         entry.setdefault('notes', []).append({
@@ -882,7 +933,7 @@ def get_kps(
             'prioritas': cnt['prioritas'],
             'sudah_disetujui': sum(1 for r in sub if r['status_bimbingan'] == 'KRS Disetujui'),
         })
-    trend = [{'period': p, **_count_status(_cohort_rows(p))} for p in PERIODS]
+    trend = [{'period': p, **_count_status(_cohort_rows(p, with_notes=False))} for p in PERIODS]
     pool = all_rows
     if advisor and advisor not in ('Semua Dosen Wali', ''):
         pool = [r for r in pool if r['dosen_wali'] == advisor]

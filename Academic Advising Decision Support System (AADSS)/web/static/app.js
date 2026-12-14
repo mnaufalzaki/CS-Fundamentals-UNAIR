@@ -68,18 +68,62 @@ function advisingBadge(status) {
   return `<span class="advising-badge ${cls}">${esc(s)}</span>`;
 }
 
+const RULE_BASIS_MAP = {
+  IPK: 'Pedoman Pendidikan UNAIR · Ambang IPK Minimum 2,00',
+  EVAL_4: 'Pedoman Pendidikan UNAIR · Evaluasi Studi I (Akhir Semester 4: min. 40 SKS & IPK 2,00)',
+  EVAL_8: 'Pedoman Pendidikan UNAIR · Evaluasi Studi II (Akhir Semester 8: min. 80 SKS & IPK 2,00)',
+  D: 'Pedoman Pendidikan UNAIR · Batas Proporsi Nilai D Maksimal 20%',
+  KRS: 'Pedoman Pendidikan UNAIR · Batas Maksimum SKS Berdasarkan IPS Terakhir',
+  PROGRES: 'Target Masa Studi Normal S1 · 8 Semester (144 SKS)',
+  LAJU_NOL: 'Evaluasi Keaktifan Perolehan SKS per Semester',
+  MASA: 'Pedoman Pendidikan UNAIR · Batas Masa Studi Maksimal 14 Semester',
+  MASA_ESTIMASI: 'Proyeksi Batas Masa Studi S1 · Maksimal 14 Semester',
+};
+
+const RULE_CATEGORY_MAP = {
+  IPK: 'BATAS IPK MINIMUM',
+  EVAL_4: 'EVALUASI STUDI I',
+  EVAL_8: 'EVALUASI STUDI II',
+  D: 'PROPORSI NILAI D',
+  KRS: 'BATAS BEBAN KRS',
+  PROGRES: 'TARGET 8 SEMESTER',
+  LAJU_NOL: 'LAJU PEROLEHAN SKS',
+  MASA: 'BATAS 14 SEMESTER',
+  MASA_ESTIMASI: 'PROYEKSI BATAS STUDI',
+};
+
+function formatRuleBasis(kode) {
+  return RULE_BASIS_MAP[kode] || 'Pedoman Pendidikan Universitas Airlangga';
+}
+
 let activeRenderSeq = 0;
 
-async function apiGet(url) {
+async function apiGet(url, attempt = 0) {
   const seq = activeRenderSeq;
-  const res = await fetch(url);
-  const data = await res.json();
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  const raw = await res.text();
   if (seq !== activeRenderSeq) {
     const err = new Error('STALE_RENDER');
     err.isStale = true;
     throw err;
   }
-  if (!res.ok) throw new Error(data.detail || 'Permintaan API gagal.');
+  let data = null;
+  try {
+    data = raw ? JSON.parse(raw) : null;
+  } catch (_) {
+    if (attempt < 1) {
+      await new Promise((r) => setTimeout(r, 350));
+      return apiGet(url, attempt + 1);
+    }
+    throw new Error('Server sedang sibuk memuat data. Silakan muat ulang halaman.');
+  }
+  if (!res.ok) {
+    if (res.status >= 500 && attempt < 1) {
+      await new Promise((r) => setTimeout(r, 350));
+      return apiGet(url, attempt + 1);
+    }
+    throw new Error((data && data.detail) || `Permintaan gagal (kode ${res.status}).`);
+  }
   return data;
 }
 
@@ -996,7 +1040,7 @@ async function render({ scrollTop = false } = {}) {
   const root = $('appRoot');
   if (!state.role) {
     renderRolePicker(root);
-    if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (scrollTop) window.scrollTo(0, 0);
     return;
   }
 
@@ -1033,14 +1077,16 @@ async function render({ scrollTop = false } = {}) {
   }
 
   if (scrollTop) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   } else {
-    window.scrollTo({ top: savedY, behavior: 'instant' });
+    window.scrollTo(0, savedY);
     if (focusInfo) {
       const el = $(focusInfo.id);
       if (el) {
-        el.focus({ preventScroll: true });
-        if (typeof focusInfo.start === 'number') el.setSelectionRange(focusInfo.start, focusInfo.end);
+        try {
+          el.focus({ preventScroll: true });
+          if (typeof focusInfo.start === 'number') el.setSelectionRange(focusInfo.start, focusInfo.end);
+        } catch (_) {}
       }
     }
   }
@@ -1318,7 +1364,7 @@ function renderAnalysisResultHtml(analysis) {
           </div>
           <p class="alert-meta">${esc(a.alasan)}</p>
           <p class="alert-rec"><strong>Rekomendasi:</strong> ${esc(a.rekomendasi)}</p>
-          <div class="field-kicker muted-label" style="margin-top:6px">KODE: ${esc(a.kode)} · SUMBER: ${esc(a.sumber)}</div>
+          <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-top:8px">Dasar aturan: ${esc(formatRuleBasis(a.kode))}</div>
         </div>
       `).join('')}</div>`
     : `<div class="ruled-grid cols-1"><div class="ruled-cell"><p class="section-caption">Tidak ada kondisi peringatan akademik yang terpicu dari ringkasan KHS ini.</p></div></div>`;
@@ -1350,7 +1396,7 @@ function renderAnalysisResultHtml(analysis) {
     <div class="status-banner level-${analysis.tingkat}">
       <div>
         <strong>${esc(analysis.kategori)}</strong>
-        <div class="banner-sub">Kategori ditentukan otomatis berdasarkan Pedoman Pendidikan FST UNAIR 2024-2025.</div>
+        <div class="banner-sub">Kategori ditentukan otomatis berdasarkan Pedoman Pendidikan Universitas Airlangga.</div>
       </div>
       ${riskBadge(analysis.tingkat)}
     </div>
@@ -1751,8 +1797,9 @@ async function renderPerwalian(root) {
         state.noteToast = `Catatan & status "${status_bimbingan}" berhasil disimpan.`;
         render();
       } else {
-        const err = await res.json();
-        state.noteToast = err.detail || 'Gagal menyimpan catatan.';
+        let errMsg = 'Gagal menyimpan catatan.';
+        try { const err = JSON.parse(await res.text()); if (err && err.detail) errMsg = err.detail; } catch (_) {}
+        state.noteToast = errMsg;
         render();
       }
     });
@@ -1876,12 +1923,13 @@ function renderCekIndividu(root) {
 
 async function runManualAnalysis(root) {
   const res = await fetch('/api/cek-individu', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(state.manualForm),
   });
-  const data = await res.json();
-  if (res.ok && data.valid) { state.manualResult = data.analysis; state.manualErrors = null; }
-  else { state.manualResult = null; state.manualErrors = data.errors || [data.detail || 'Input tidak valid.']; }
+  let data = null;
+  try { data = JSON.parse(await res.text()); } catch (_) {}
+  if (res.ok && data && data.valid) { state.manualResult = data.analysis; state.manualErrors = null; }
+  else { state.manualResult = null; state.manualErrors = (data && data.errors) || [(data && data.detail) || 'Input tidak valid atau server sedang sibuk.']; }
   renderCekIndividu(root);
 }
 
@@ -2616,7 +2664,7 @@ function renderPedoman(root) {
     <div class="ruled-grid cols-3">
       ${Object.entries(ped.alert_labels).map(([code, label]) => `
         <div class="ruled-cell" style="padding:14px 16px">
-          <div class="field-kicker" style="color:var(--brand-royal)">${esc(code)}</div>
+          <div class="field-kicker" style="color:var(--brand-royal)">${esc(RULE_CATEGORY_MAP[code] || code)}</div>
           <div style="font-size:13px;font-weight:600;margin-top:4px">${esc(label)}</div>
         </div>
       `).join('')}

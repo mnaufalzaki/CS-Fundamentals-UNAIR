@@ -591,10 +591,6 @@ function renderLandingPage() {
                     </button>
                   </div>
                 </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:rgba(196,218,242,.65)">
-                  <span>Klik tab di atas untuk melihat transisi antar jenjang</span>
-                  <span style="color:#8fd1f5;font-weight:700">100% Offline · Lokal</span>
-                </div>
               </div>
               <div class="ln-stage-fade" aria-hidden="true"></div>
             </div>

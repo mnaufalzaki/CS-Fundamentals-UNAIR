@@ -1,0 +1,9 @@
+Metric,Value
+Raw merged rows (train + store),"1,017,209"
+Operational rows (Open == 1 & Sales > 0),"844,338"
+Filtered out rows (Closed or Sales == 0),"172,871 (16.99%)"
+Closed store days (Open == 0),"172,817 (16.99%)"
+Open days with zero sales (Open == 1 & Sales == 0),54
+Unique stores,"1,115"
+Date range (operational),2013-01-01 to 2015-07-31
+Unique operational dates,942

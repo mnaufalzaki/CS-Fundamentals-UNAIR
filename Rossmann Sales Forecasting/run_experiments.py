@@ -36,6 +36,7 @@ from src.evaluation import build_model_pipeline, run_benchmark_suite
 from src.interpretability import (
     plot_actual_vs_predicted,
     plot_feature_importances,
+    plot_model_comparison_bars,
     run_shap_analysis,
 )
 from src.models import get_tree_models
@@ -66,8 +67,9 @@ def build_customer_ablation_table(
 def build_seasonality_ablation_table(
     df_wo: pd.DataFrame,
     df_w: pd.DataFrame,
+    ablation_config: str = "C5",
 ) -> pd.DataFrame:
-    """Compare C3 with C5 so only seasonal/promotional feature removal differs."""
+    """Compare C3 with C4 or C5 for promotional/holiday feature removal."""
     if df_wo.empty or df_w.empty:
         return pd.DataFrame()
 
@@ -75,17 +77,17 @@ def build_seasonality_ablation_table(
         c3 = df_sc[df_sc["Config"] == "C3"][["Model", "R2", "RMSE%"]].rename(
             columns={"R2": f"R2_C3_{suffix}", "RMSE%": f"RMSE%_C3_{suffix}"}
         )
-        c5 = df_sc[df_sc["Config"] == "C5"][["Model", "R2", "RMSE%"]].rename(
-            columns={"R2": f"R2_C5_{suffix}", "RMSE%": f"RMSE%_C5_{suffix}"}
+        cx = df_sc[df_sc["Config"] == ablation_config][["Model", "R2", "RMSE%"]].rename(
+            columns={"R2": f"R2_{ablation_config}_{suffix}", "RMSE%": f"RMSE%_{ablation_config}_{suffix}"}
         )
-        m = c3.merge(c5, on="Model")
-        m[f"Delta_R2_{suffix}"] = m[f"R2_C5_{suffix}"] - m[f"R2_C3_{suffix}"]
-        m[f"Delta_RMSE%_{suffix}"] = m[f"RMSE%_C5_{suffix}"] - m[f"RMSE%_C3_{suffix}"]
+        m = c3.merge(cx, on="Model")
+        m[f"Delta_R2_{suffix}"] = m[f"R2_{ablation_config}_{suffix}"] - m[f"R2_C3_{suffix}"]
+        m[f"Delta_RMSE%_{suffix}"] = m[f"RMSE%_{ablation_config}_{suffix}"] - m[f"RMSE%_C3_{suffix}"]
         return m[
             [
                 "Model",
                 f"R2_C3_{suffix}",
-                f"R2_C5_{suffix}",
+                f"R2_{ablation_config}_{suffix}",
                 f"Delta_R2_{suffix}",
                 f"Delta_RMSE%_{suffix}",
             ]
@@ -246,11 +248,16 @@ def main() -> None:
     if not table6.empty:
         table6.to_csv(TABLES_DIR / "table6_customer_ablation_c3.csv", index=False)
 
-    table7 = build_seasonality_ablation_table(df_wo, df_w)
-    if not table7.empty:
-        table7.to_csv(TABLES_DIR / "table7_seasonality_ablation_c3_vs_c5.csv", index=False)
+    table7_c5 = build_seasonality_ablation_table(df_wo, df_w, ablation_config="C5")
+    if not table7_c5.empty:
+        table7_c5.to_csv(TABLES_DIR / "table7_seasonality_ablation_c3_vs_c5.csv", index=False)
+
+    table7_c4 = build_seasonality_ablation_table(df_wo, df_w, ablation_config="C4")
+    if not table7_c4.empty:
+        table7_c4.to_csv(TABLES_DIR / "table7_seasonality_ablation_c3_vs_c4.csv", index=False)
 
     # Classical Forecasting Baselines (Table 8)
+    df_base = pd.DataFrame()
     baseline_preds = {}
     if not args.skip_baselines and not df_wo.empty and "C3" in df_wo["Config"].values:
         print("\n=== Stage 3: Classical Forecasting Baselines (C3, Without Customers) ===")
@@ -299,6 +306,8 @@ def main() -> None:
             comparisons.append(("RF: C1 vs. C2 (preprocessing effect)", preds_wo[("C1", "RandomForest")], preds_wo[("C2", "RandomForest")]))
         if ("C2", "RandomForest") in preds_wo and ("C3", "RandomForest") in preds_wo:
             comparisons.append(("RF: C2 vs. C3 (zero-variance effect)", preds_wo[("C2", "RandomForest")], preds_wo[("C3", "RandomForest")]))
+        if ("C3", "RandomForest") in preds_wo and ("C4", "RandomForest") in preds_wo:
+            comparisons.append(("RF: C3 vs. C4 (paper ablation comparison)", preds_wo[("C3", "RandomForest")], preds_wo[("C4", "RandomForest")]))
         if ("C3", "RandomForest") in preds_wo and ("C5", "RandomForest") in preds_wo:
             comparisons.append(("RF: C3 vs. C5 (seasonal/promotional ablation)", preds_wo[("C3", "RandomForest")], preds_wo[("C5", "RandomForest")]))
         if ("C3", "RandomForest") in preds_w and ("C3", "ExtraTrees") in preds_w:
@@ -325,8 +334,9 @@ def main() -> None:
         table12.to_csv(TABLES_DIR / "table12_sensitivity_analysis.csv", index=False)
         print(table12.to_string(index=False))
 
-    # Interpretability & Plots (Figures 3, 5, 6, 7, 8)
+    # Interpretability & Plots (Figures 3, 4, 5, 6, SHAP)
     print("\n=== Stage 6: Plots, Feature Importance, and SHAP ===")
+    plot_model_comparison_bars(df_wo, df_w, df_base, figures_dir=FIGURES_DIR)
     y_val = val_df[TARGET_COL].values
 
     if not df_wo.empty and "C3" in df_wo["Config"].values:

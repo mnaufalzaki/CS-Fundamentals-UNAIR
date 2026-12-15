@@ -1,7 +1,8 @@
 """One-factor-at-a-time sensitivity analysis for Rossmann without Customers under C3 (Table 12)."""
 
+from pathlib import Path
 import pandas as pd
-from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
+from sklearn.ensemble import RandomForestRegressor
 
 from .config import DEFAULT_N_JOBS, N_SPLITS_CV, RANDOM_STATE
 from .evaluation import evaluate_single_experiment
@@ -17,16 +18,12 @@ def run_sensitivity_analysis(
     verbose: bool = True,
 ) -> pd.DataFrame:
     """Evaluate ensemble size (50, 100, 200) and reduced complexity (max_depth=15)
-    for RandomForest and ExtraTrees under C3 without Customers."""
+    for RandomForest under C3 without Customers."""
     specs = [
         ("RandomForest", "Reference (n_estimators=100)", RandomForestRegressor(n_estimators=100, random_state=RANDOM_STATE, n_jobs=n_jobs)),
         ("RandomForest", "n_estimators = 50", RandomForestRegressor(n_estimators=50, random_state=RANDOM_STATE, n_jobs=n_jobs)),
         ("RandomForest", "n_estimators = 200", RandomForestRegressor(n_estimators=200, random_state=RANDOM_STATE, n_jobs=n_jobs)),
         ("RandomForest", "max_depth = 15 (reduced complexity)", RandomForestRegressor(n_estimators=100, max_depth=15, random_state=RANDOM_STATE, n_jobs=n_jobs)),
-        ("ExtraTrees", "Reference (n_estimators=100)", ExtraTreesRegressor(n_estimators=100, random_state=RANDOM_STATE, n_jobs=n_jobs)),
-        ("ExtraTrees", "n_estimators = 50", ExtraTreesRegressor(n_estimators=50, random_state=RANDOM_STATE, n_jobs=n_jobs)),
-        ("ExtraTrees", "n_estimators = 200", ExtraTreesRegressor(n_estimators=200, random_state=RANDOM_STATE, n_jobs=n_jobs)),
-        ("ExtraTrees", "max_depth = 15 (reduced complexity)", ExtraTreesRegressor(n_estimators=100, max_depth=15, random_state=RANDOM_STATE, n_jobs=n_jobs)),
     ]
 
     rows = []

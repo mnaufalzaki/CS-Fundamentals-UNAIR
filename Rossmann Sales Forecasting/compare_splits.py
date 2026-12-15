@@ -17,6 +17,14 @@ from sklearn.pipeline import Pipeline
 from src.config import DATA_DIR, OUTPUT_DIR, RANDOM_STATE, TARGET_COL
 from src.data_loader import chronological_train_val_split, load_rossmann_data
 from src.metrics import compute_metrics
+from src.plot_style import (
+    PALETTE,
+    add_header_and_footer,
+    apply_consulting_style,
+    format_thousands,
+    save_figure,
+    style_axes,
+)
 from src.preprocessing import build_preprocessor, get_feature_columns
 
 
@@ -95,34 +103,76 @@ def evaluate_splits(df, n_estimators=100, n_jobs=4, include_customers=False):
 
 
 def save_plots(results, plot_samples, out_dir):
-    import matplotlib
-    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    colors = {"Training": "#12427c", "Testing": "#f59e0b"}
-    for metric in ("R2", "RMSE", "MAE"):
-        wide = results.pivot(index="Split", columns="Dataset", values=metric)
-        ax = wide[["Training", "Testing"]].plot.bar(
-            figsize=(8, 5), color=[colors["Training"], colors["Testing"]], rot=0
-        )
-        ax.set(title=f"Random Forest: {metric} by chronological split",
-               xlabel="Training : Testing ratio", ylabel=metric)
-        ax.legend(title="")
-        ax.figure.tight_layout()
-        ax.figure.savefig(out_dir / f"comparison_{metric.lower()}.png", dpi=180)
-        plt.close(ax.figure)
+    apply_consulting_style()
+    split_order = ["70:30", "80:20", "90:10"]
+    metric_labels = {
+        "R2": ("R²", "Perbandingan R² Training vs Testing Antar Rasio Split Kronologis", ".3f"),
+        "RMSE": ("RMSE", "Perbandingan RMSE Training vs Testing Antar Rasio Split Kronologis", ",.0f"),
+        "MAE": ("MAE", "Perbandingan MAE Training vs Testing Antar Rasio Split Kronologis", ",.0f"),
+    }
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.5), sharex=True, sharey=True)
+    for metric, (ylabel, title, fmt) in metric_labels.items():
+        wide = results.pivot(index="Split", columns="Dataset", values=metric).reindex(split_order)
+        fig, ax = plt.subplots(figsize=(8.6, 5.0))
+        x = np.arange(len(wide.index))
+        w = 0.34
+        b_tr = ax.bar(x - w / 2, wide["Training"], width=w, color=PALETTE["navy"], label="Training")
+        b_te = ax.bar(x + w / 2, wide["Testing"], width=w, color=PALETTE["amber"], label="Testing (Holdout)")
+        for bars in (b_tr, b_te):
+            for bar in bars:
+                val = bar.get_height()
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    val + float(wide.max().max()) * 0.015,
+                    f"{val:{fmt}}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=8.5,
+                    fontweight="bold",
+                )
+        ax.set_xticks(x)
+        ax.set_xticklabels(wide.index, fontweight="bold")
+        ax.set_ylim(0, float(wide.max().max()) * 1.24)
+        ax.set_xlabel("Rasio Split Kronologis (Training : Testing)")
+        ax.set_ylabel(ylabel)
+        if metric in ("RMSE", "MAE"):
+            format_thousands(ax, "y")
+        ax.legend(loc="upper right", ncol=2)
+        style_axes(ax, "y")
+        add_header_and_footer(
+            fig,
+            title,
+            "Random Forest (C3, Without Customers, 100 pohon) pada batas tanggal utuh",
+            source="Sumber: Eksperimen ekstensi perbandingan split pada data penuh (n = 844.338)",
+            top_rect=0.86,
+        )
+        save_figure(fig, out_dir / f"comparison_{metric.lower()}.png")
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5.2), sharex=True, sharey=True)
     all_values = np.concatenate([v for pair in plot_samples.values() for v in pair])
     limit = float(all_values.max()) * 1.02
+    test_r2 = results[results["Dataset"] == "Testing"].set_index("Split")["R2"].to_dict()
     for ax, (label, (actual, predicted)) in zip(axes, plot_samples.items()):
-        ax.scatter(actual, predicted, s=6, alpha=0.2, color="#256cae")
-        ax.plot([0, limit], [0, limit], "r--", linewidth=1)
-        ax.set(title=f"Split {label}", xlabel="Actual Sales", xlim=(0, limit), ylim=(0, limit))
+        ax.scatter(actual, predicted, s=7, alpha=0.20, color=PALETTE["blue"], edgecolors="none")
+        ax.plot([0, limit], [0, limit], color=PALETTE["red"], linestyle="--", linewidth=1.4)
+        r2_val = test_r2.get(label, float("nan"))
+        ax.set_title(f"Split {label} (Test R² = {r2_val:.4f})", loc="left", fontsize=10.5)
+        ax.set_xlabel("Actual Sales")
+        ax.set_xlim(0, limit)
+        ax.set_ylim(0, limit)
+        format_thousands(ax, "both")
+        style_axes(ax, "both")
     axes[0].set_ylabel("Predicted Sales")
-    fig.tight_layout()
-    fig.savefig(out_dir / "actual_vs_predicted_by_split.png", dpi=180)
-    plt.close(fig)
+    add_header_and_footer(
+        fig,
+        "Aktual vs Prediksi Antar Rasio Split Kronologis (70:30, 80:20, 90:10)",
+        "Sampel 5.000 observasi testing per rasio split; garis merah putus-putus menunjukkan prediksi sempurna",
+        source="Sumber: Eksperimen ekstensi Random Forest C3 Without Customers (100 pohon)",
+        top_rect=0.85,
+    )
+    save_figure(fig, out_dir / "actual_vs_predicted_by_split.png")
 
 
 def main():

@@ -1,5 +1,6 @@
 """Core training and cross-validation benchmark engine with checkpoint/resume support."""
 
+import gc
 import hashlib
 import json
 import time
@@ -254,12 +255,16 @@ def run_benchmark_suite(
             )
 
             predictions[key] = y_pred
-            fitted_pipelines[key] = pipe
+            if cfg == "C3":
+                fitted_pipelines[key] = pipe
+            else:
+                del pipe
             ckpt_records[key] = row
 
             if ckpt_csv is not None and pred_file is not None:
                 np.save(pred_file, y_pred)
                 _save_checkpoint(ckpt_csv, ckpt_records)
+            gc.collect()
 
             if verbose:
                 print(

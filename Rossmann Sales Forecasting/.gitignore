@@ -5,3 +5,4 @@ data/*.zip
 # Generated experiment artifacts and checkpoints
 outputs/
 __pycache__/
+.venv/

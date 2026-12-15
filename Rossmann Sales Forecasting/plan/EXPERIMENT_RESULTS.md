@@ -51,7 +51,7 @@ Model evaluasi: `RandomForestRegressor(n_estimators=100)`, skenario `Without_Cus
 
 ## 3. Hasil Benchmark Lengkap `Without_Customers` (Skenario Realistis)
 
-Sumber: `plan/tables/table4_rossmann_without_customers.csv`. Konfigurasi: `C1` (raw median + OHE), `C2` (standardized numeric + OHE), `C3` (C2 + `VarianceThreshold`), `C4` (C3 tanpa fitur kalender musiman kecuali tanggal dasar, selaras spesifikasi paper), `C5` (C3 tanpa seluruh fitur promosi dan hari libur).
+Sumber: `plan/tables/table4_rossmann_without_customers.csv`. Konfigurasi: `C1` (minimal: OHE kategorikal saja + *NaN passthrough* atau sentinel `-1`), `C2` (imputasi median numerik + imputasi modus & OHE kategorikal), `C3` (`C2` + `VarianceThreshold(0.0)`), `C4` (seperti `C2`, tanpa fitur promosi & hari libur via `SEASONAL_PROMO_REGEX`), `C5` (seperti `C3`, tanpa fitur promosi & hari libur via `SEASONAL_PROMO_REGEX`).
 
 | Config | Model | RMSE | RMSE% | MAE | Holdout R2 | CV R2 (5-fold) | CV R2 Std | Elapsed (s) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
